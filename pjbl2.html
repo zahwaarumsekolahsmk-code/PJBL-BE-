@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanaman Langka Nusantara - Langkaku</title>
+    <!-- Memuat Font Poppins dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Bagian CSS Utama - Semua Styling Didefinisikan di Sini -->
+    <style>
+        /* [0.0] Global Reset & Body Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #527B50;
+            line-height: 1.6;
+            background-color: #fff;
+            scroll-behavior: smooth;
+            font-size: 15px;
+        }
+
+        /* Utility Colors - Nuansa olive/slate green */
+        .dark-green-bg { background-color: #527B50; color: #fff; }
+        .white-bg { background-color: #ffffff; color: #000000; }
+        .white-text { color: #fff !important; }
+        .soft-text { color: #ffffff; }
+        .dark-text { color: #000000; }
+
+        /* [1.0] Navbar/Header Styling */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 80px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            font-size: 50px;
+            font-weight: 800;
+            
+            color: #527B50;
+        }
+
+        .logo-hand {
+            width: 70px; 
+            height: 70px;
+            /* Placeholder SVG Icon (Daun/Tangan) */
+            background-image: url("IMG/LOGO.JPG");
+            background-size: contain;
+            background-repeat: no-repeat;
+            margin-right: 8px; 
+        }
+
+        .navbar nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 35px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .navbar nav a:hover {
+            color: #527B50;
+        }
+
+        /* Separator Line */
+        .separator-line {
+            border: 0;
+            height: 1px;
+            background-color: #ececec;
+        }
+
+        /* Section General Styles */
+        .section-detail, .section-tanaman-langka {
+            padding: 80px 80px;
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        /* === NEW LAYOUT GRID/FLEX STYLES FOR DESCRIPTIONS === */
+        .detail-description-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        /* Style untuk Konten Deskripsi yang Pindah ke Samping Gambar */
+        .description-text-block {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+        .dark-green-bg .description-text-block {
+            color: #ffffff; /* Warna untuk background gelap */
+        }
+        
+        /* [2.0] Section 1: Tanaman Langka (Intro/Landing) - NO CHANGE */
+        .section-tanaman-langka {
+            justify-content: space-between;
+        }
+        .section-tanaman-langka .content-left {
+            flex: 1;
+            max-width: 48%; 
+        }
+        .section-tanaman-langka .content-right {
+            flex: 1;
+            max-width: 48%; 
+        }
+        .section-tanaman-langka h1 {
+            font-size: 60px;
+            font-weight: 800;
+            line-height: 0.95;
+            margin-bottom: 20px; 
+        }
+        .section-tanaman-langka .tanaman-black {
+            color: #333;
+        }
+        .section-tanaman-langka .langka-green {
+            color: #527B50;
+        }
+        .section-tanaman-langka p {
+            font-size: 17px; 
+            margin-bottom: 30px;
+            color: #4a4a4a; 
+        }
+        .main-image-tanaman-langka {
+            width: 80%; /* Ini adalah lebar yang mungkin Anda ubah */
+            height: 500px;
+            background-color: #f0f0f0;
+            background-image: url("IMG/edelweis.JPEG"); 
+            background-position: center center;
+            background-size: cover;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    
+         /* --- TAMBAHKAN KODE INI --- */
+            margin-left: auto; 
+            margin-right: 0; /* Pastikan margin kanan 0 */
+
+        }
+        .intro-images {
+            display: flex;
+            gap: 15px; 
+            margin-top: 25px; 
+        }
+        .circle-image-small {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid #f0f0f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        .circle-image-small:nth-child(1)
+        .circle-image-small:nth-child(2)
+        .intro-caption {
+            font-size: 14px !important;
+            color: #6a6a6a;
+            margin-top: 15px;
+            margin-bottom: 0 !important;
+        }
+
+       /* [3.0] Section 2: Rafflesia Arnoldii (HIJAU TUA) */
+        #rafflesia {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        #rafflesia .detail-header-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+			
+        }
+        #rafflesia .detail-title {
+            font-size: 50px; 
+            font-weight: 600;
+            line-height: 1;
+            max-width: 45%; 
+            color: #fff;
+
+        }
+        #rafflesia .detail-intro-text {
+            font-size: 18px;
+            font-weight: 400;
+            max-width: 50%; 
+            color: #ffffff;
+            padding-top: 5px;
+        }
+        #rafflesia .detail-content-container {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        #rafflesia .detail-image-left {
+            height: 320px;
+			width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        }
+         #rafflesia .detail-image-right {
+            height: 320px;
+			width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        }    
+        #rafflesia .detail-image-left { background-image: url("IMG/raflesia1.jpeg"); }
+        #rafflesia .detail-image-right { background-image: url("IMG/raflesia2.jpeg"); }
+        
+        /* [4.0] Section 3: Anggrek Hitam (PUTIH) */
+        #anggrek-hitam {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        #anggrek-hitam .detail-header-container-center {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        #anggrek-hitam .detail-intro-text-left {
+            max-width: 50%;
+            font-size: 15px; 
+            padding-top: 5px;
+        }
+        #anggrek-hitam .detail-title-right {
+            font-size: 50px; 
+            font-weight: 600;
+            line-height: 1;
+            max-width: 45%;
+            text-align: right;
+           
+        }
+        #anggrek-hitam .detail-content-container-reverse {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        #anggrek-hitam .detail-image-left {
+            height: 320px;
+			width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        }
+        #anggrek-hitam .detail-image-right {
+            height: 320px;
+			width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        }
+        #anggrek-hitam .detail-image-left { background-image: url("IMG/hitams.jpeg"); }
+        #anggrek-hitam .detail-image-right { background-image: url("IMG/hiitam.WEBP"); }
+
+
+        /* [5.0] Section 4: Edelweiss Jawa (PUTIH) */
+        /* ... CSS sebelumnya untuk #edelweiss ... */
+
+        #edelweiss .detail-description-grid {
+            display: grid;
+            grid-template-columns: 5fr auto 5fr; /* 1fr (Teks Kiri) | auto (Gambar Tengah) | 1fr (Teks Kanan) */
+            gap: 80px; /* Jarak antar kolom */
+            width: 100%;
+            align-items: center;
+            justify-content: center; 
+            margin-top: 20px; 
+        }
+        
+        #edelweiss .circle-image-tengah {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0; 
+        }
+
+        #edelweiss .circle-image {
+            width: 300px; 
+            height: 300px;
+            border-radius: 50%;
+            background-color: #ffffff; 
+            background-image: url("IMG/edelweis2.jpeg"); 
+            background-position: center center;
+            background-size: cover;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); 
+            flex-shrink: 0;
+        }
+        
+        /* Gaya untuk Blok Teks */
+        #edelweiss .description-text-block {
+            padding: 0;
+            font-size: 15px; 
+            line-height: 1.7;
+
+        }
+        #edelweiss .detail-title-right {
+            font-size: 55px; 
+            font-weight: 600;
+            line-height: 1;
+            max-width: 45%;
+            text-align: right;
+           
+        }
+        @media (max-width: 768px) {
+
+        #edelweiss .detail-description-grid { 
+            display: flex;
+            flex-direction: column;
+            }
+		/* [5.3] TAMBAHAN CSS: Meratakan Blok Teks Kanan ke tepi kolomnya */
+/* Kelas ini digunakan untuk membuat teks di kolom kanan menempel ke margin */
+/* Gaya untuk Blok Teks */
+#edelweiss .description-text-block {
+    padding: 0;
+    font-size: 15px; 
+    line-height: 1.7;
+    /* Tambahkan atau pastikan ini: */
+    text-align: left; 
+} 
+    /* Ini membuat teks rata kanan, sehingga menempel ke tepi kolom 5fr */
+}
+
+/* Opsi: Mengatur Judul Besar "Edelweiss Jawa" di luar grid */
+/* Judul besar Anda di HTML menggunakan detail-title-right. 
+   Untuk memastikan judul ini rata kiri dan posisinya tepat: */
+#edelweiss .detail-title-right {
+    /* Judul ini sudah ada di HTML Anda di luar grid, jadi kita hanya pastikan alignment-nya */
+    text-align: left; /* Teks judul besar di gambar Anda rata kiri */
+    max-width: 100%; /* Memastikan judul memiliki lebar penuh di containernya */
+}
+/* [5.4] TAMBAHAN CSS UNTUK FIX LAYOUT EDELWEISS SESUAI GAMBAR (Grid 2-Kolom) */
+
+/* 1. Mengatur #edelweiss menjadi Grid 2-Kolom: Judul (Kiri) | Konten (Kanan) */
+#edelweiss.main-layout-fix {
+    /* Override display: flex/block dari .section-detail */
+    display: grid !important; 
+    /* Proporsi lebar kolom: 0.8fr untuk Judul, 1.2fr untuk konten Gambar/Teks */
+    grid-template-columns: 0.8fr 1.2fr; 
+    align-items: center; /* Sejajarkan Judul dan Grid konten di tengah vertikal */
+    gap: 40px; /* Jarak antara Judul dan Konten */
+    
+    /* Override margin-top Judul (jika ada) */
+    padding-top: 80px; 
+    padding-bottom: 80px;
+    padding-left: 80px;
+    padding-right: 80px;
+}
+
+/* 2. Mengatur grid internal .new-description-layout (Gambar | Teks) */
+/* Pastikan grid internal ini mengisi penuh Kolom Kanan dan teks tetap Rata Kiri */
+#edelweiss .new-description-layout {
+    display: grid;
+    /* Kolom 1: Gambar (auto) | Kolom 2: Teks (1fr, mengisi sisa ruang hingga margin) */
+    grid-template-columns: auto 1fr; 
+    gap: 70px; /* Jarak antara Gambar dan Teks */
+    width: 100%; /* Penting: Mengisi penuh Kolom 2 dari grid utama */
+    align-items: center;
+    justify-content: start;
+    margin-top: 0; /* Hapus margin atas yang mungkin mengganggu */
+}
+
+/* 3. Pastikan Teks Deskripsi di kolom kanan Rata Kiri (sesuai gambar) */
+#edelweiss .description-text-block {
+    text-align: left;
+}
+}
+        }
+
+      /* [6.0] Section 5: Cendana (HIJAU TUA) */
+        #cendana {
+            flex-direction: column;
+            align-items: flex-start; 
+            min-height: 80vh; 
+        }
+        /* Style lama detail-header-container-right dan detail-title-right dihapus/diabaikan karena sudah disatukan */
+
+        #cendana .detail-content-container-single {
+            width: 100%;
+            display: flex; /* Kunci: Memastikan elemen bersebelahan */
+            justify-content: space-between;
+            align-items: center;
+            gap: 80px;
+        }
+        
+        /* Gaya untuk Kontainer Teks (Baru) */
+        #cendana .cendana-text-group {
+            width: 50%; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        #cendana .detail-title-right.white-text {
+            font-size: 50px; /* Ukuran besar seperti di gambar */
+            line-height: 1;
+            margin-bottom: 25px;
+            max-width: 100%;
+            text-align: left; /* PENTING: Judul rata kiri */
+            font-weight: 600;
+        }
+        
+        #cendana .main-image-fill {
+            width: 50%; /* Gambar mengisi setengah */
+            height: 350px; /* Ukuran yang sesuai dengan gambar */
+            background-color: #5b8763; 
+            background-image: url("IMG/cendana.jpeg"); 
+            background-position: center center;
+            background-size: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        
+        #cendana .description-text-block {
+            width: 100%;
+            max-width: none;
+            font-size: 15px;
+            line-height: 1.7;
+            text-align: left;
+            color: #DCE5D8;
+            margin-top: 10px;
+        }
+
+        /* [7.0] Section 6: Pohon Damar (PUTIH) */
+        #damar {
+            /* Menghapus padding samping dan memposisikan wrapper di tengah */
+            padding: 80px 0; 
+            display: flex;
+            justify-content: center;
+            align-items: flex-start; 
+        }
+        
+        /* Kontainer Wrapper Putih (KOTAK PERSEGI PANJANG) */
+        #damar .damar-content-wrapper {
+            width: 90%; 
+            max-width: 1100px; 
+            margin: 0 auto; 
+            background-color: #f2f2f2;
+            padding: 0 0 0 80px; /* Padding atas, kanan, bawah = 0 */
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.04); 
+        }
+        
+        #damar .detail-content-container-single {
+            width: 100%;
+            display: flex; 
+            justify-content: flex-start;
+            align-items: stretch; /* KUNCI: Membuat elemen anak meregang mengisi tinggi */
+            /* Tidak perlu min-height karena padding teks sudah mendefinisikan tinggi */
+        }
+        
+        /* Gaya untuk Kontainer Teks di Kiri */
+        #damar .damar-text-group {
+            width: 45%; 
+            padding-right: 60px; 
+            /* KUNCI PERBAIKAN: Padding Atas dan Bawah dipindahkan ke sini */
+            padding-top: 80px; /* Menentukan jarak internal dari atas */
+            padding-bottom: 80px; /* Menentukan jarak internal dari bawah */
+            
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Memastikan teks di tengah vertikal */
+            align-items: flex-start;
+        }
+
+        #damar .detail-title-left-box {
+            font-size: 50px; 
+            font-weight: 600;
+            line-height: 1;
+            margin-bottom: 20px;
+            max-width: 100%;
+            color: #000000;
+            text-align: left;
+        }
+        
+        #damar .main-image-fill-damar {
+            width: 55%; 
+            /* KUNCI PERBAIKAN: Hapus properti height (550px atau 100%) */
+            /* Biarkan flexbox (align-items: stretch) yang menentukan tingginya */
+            
+            background-color: #ffffff; 
+            background-image: url("IMG/damar.webp"); 
+            background-position: center center;
+            background-size: cover;
+            /* Mengatur border-radius agar menempel rata di kanan, atas, dan bawah */
+            border-top-right-radius: 20px; 
+            border-bottom-right-radius: 20px;
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+            box-shadow: none; 
+            flex-shrink: 0;
+        }
+        
+        #damar .description-text-block {
+            width: 100%;
+            max-width: none;
+            font-size: 15px;
+            line-height: 1.7;
+            color: #000000;
+        }
+
+        /* [8.0] Section 7: KANTONG SEMAR (PUTIH) */
+        #kantong-semar {
+            flex-direction: column;
+            align-items: center;
+			padding-top: 20px;
+        }
+        #kantong-semar .detail-header-container-center {
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        #kantong-semar .detail-title-center {
+            font-size: 50px;
+            font-weight: 600;
+            line-height: 1;
+            text-align: center;
+            color: #000000;
+        }
+        #kantong-semar .detail-content-container-text-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            width: 100%; /* Penting: agar fleksibel */
+        }
+        #kantong-semar .detail-image-left {
+            height: 350px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            background-position: center center;
+            background-size: cover;
+            width: 45%; /* Proporsi diubah */
+        }
+        #kantong-semar .detail-image-left { background-image: url("IMG/semarr.jpeg"); }
+        #kantong-semar .description-text-block-kantong {
+            width: 55%; /* Proporsi diubah */
+            background-color: #f2f2f2;
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            font-size: 15px;
+            line-height: 1.7;
+            color: #000000;
+        }
+
+        /* [5.0] Section 8: anggrek harimau (hijau) */
+        /* ... CSS sebelumnya untuk #harimau ... */
+
+        #harimau .detail-description-grid {
+            display: grid;
+            grid-template-columns: 5fr auto 5fr; /* 1fr (Teks Kiri) | auto (Gambar Tengah) | 1fr (Teks Kanan) */
+            gap: 80px; /* Jarak antar kolom */
+            width: 100%;
+            align-items: center;
+            justify-content: center; 
+            margin-top: 20px; 
+        }
+        
+        #harimau .circle-image-tengah {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-shrink: 0;		
+        }
+
+        #harimau .circle-image {
+            width: 300px; 
+            height: 300px;
+            border-radius: 50%;
+            background-color: #ffffff; 
+            background-image: url("IMG/harimau.jpeg"); 
+            background-position: center center;
+            background-size: cover;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.4); 
+            flex-shrink: 0;
+        }
+        
+        /* Gaya untuk Blok Teks */
+        #harimau .description-text-block {
+            padding: 0;
+            font-size: 15px; 
+            line-height: 1.7;
+
+        }
+        #harimau .detail-title-right {
+            font-size: 50px; 
+            font-weight: 600;
+            line-height: 1;
+            max-width: 45%;
+            text-align: right;
+           
+        }
+        @media (max-width: 768px) {
+
+        #harimau .detail-description-grid { 
+            display: flex;
+            flex-direction: column;
+            }
+		/* [5.3] TAMBAHAN CSS: Meratakan Blok Teks Kanan ke tepi kolomnya */
+/* Kelas ini digunakan untuk membuat teks di kolom kanan menempel ke margin */
+/* Gaya untuk Blok Teks */
+#harimau .description-text-block {
+    padding: 0;
+    font-size: 15px; 
+    line-height: 1.7;
+    /* Tambahkan atau pastikan ini: */
+    text-align: left; 
+} 
+    /* Ini membuat teks rata kanan, sehingga menempel ke tepi kolom 5fr */
+}
+
+
+#harimau .detail-title-right {
+    /* Judul ini sudah ada di HTML Anda di luar grid, jadi kita hanya pastikan alignment-nya */
+    text-align: left; /* Teks judul besar di gambar Anda rata kiri */
+    max-width: 100%; /* Memastikan judul memiliki lebar penuh di containernya */
+}
+/* [5.4] TAMBAHAN CSS UNTUK FIX LAYOUT EDELWEISS SESUAI GAMBAR (Grid 2-Kolom) */
+
+/* 1. Mengatur #harimau menjadi Grid 2-Kolom: Judul (Kiri) | Konten (Kanan) */
+#harimau.main-layout-fix {
+    /* Override display: flex/block dari .section-detail */
+    display: grid !important; 
+    /* Proporsi lebar kolom: 0.8fr untuk Judul, 1.2fr untuk konten Gambar/Teks */
+    grid-template-columns: 0.8fr 1.2fr; 
+    align-items: center; /* Sejajarkan Judul dan Grid konten di tengah vertikal */
+    gap: 40px; /* Jarak antara Judul dan Konten */
+    
+    /* Override margin-top Judul (jika ada) */
+    padding-top: 80px; 
+    padding-bottom: 80px;
+    padding-left: 80px;
+    padding-right: 80px;
+}
+
+/* 2. Mengatur grid internal .new-description-layout (Gambar | Teks) */
+/* Pastikan grid internal ini mengisi penuh Kolom Kanan dan teks tetap Rata Kiri */
+#harimau .new-description-layout {
+    display: grid;
+    /* Kolom 1: Gambar (auto) | Kolom 2: Teks (1fr, mengisi sisa ruang hingga margin) */
+    grid-template-columns: auto 1fr; 
+    gap: 70px; /* Jarak antara Gambar dan Teks */
+    width: 100%; /* Penting: Mengisi penuh Kolom 2 dari grid utama */
+    align-items: center;
+    justify-content: start;
+    margin-top: 0; /* Hapus margin atas yang mungkin mengganggu */
+}
+
+/* 3. Pastikan Teks Deskripsi di kolom kanan Rata Kiri (sesuai gambar) */
+#harimau .description-text-block {
+    text-align: left;
+}
+}
+        }
+
+
+        /* [10.0] Section 9: Anggrek Jamrud (PUTIH) */
+        #jamrud {
+            flex-direction: column;
+            align-items: flex-start; 
+            min-height: 60vh; 
+			margin-top: 20px;
+        }
+        /* Style lama detail-header-container-right dan detail-title-right dihapus/diabaikan karena sudah disatukan */
+
+        #jamrud .detail-content-container-single {
+            width: 100%;
+            display: flex; /* Kunci: Memastikan elemen bersebelahan */
+            justify-content: space-between;
+            align-items: center;
+            gap: 80px;
+        }
+        
+        /* Gaya untuk Kontainer Teks (Baru) */
+        #jamrud .jamrud-text-group {
+            width: 50%; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        #jamrud .detail-title-right.black-text {
+            font-size: 50px; /* Ukuran besar seperti di gambar */
+            line-height: 1;
+            margin-bottom: 25px;
+            max-width: 100%;
+            text-align: left; /* PENTING: Judul rata kiri */
+            font-weight: 600;
+			color : #000000;
+        }
+        
+        #jamrud .main-image-fill {
+            width: 50%; /* Gambar mengisi setengah */
+            height: 350px; /* Ukuran yang sesuai dengan gambar */
+            background-color: #5b8763; 
+            background-image: url("IMG/jamrud.webp"); 
+            background-position: center center;
+            background-size: cover;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        
+        #jamrud .description-text-block {
+            width: 100%;
+            max-width: none;
+            font-size: 15px;
+            line-height: 1.7;
+            text-align: left;
+            color: #000000;
+            margin-top: 10px;
+        }
+
+        /* [11.0] Section 10: Bunga Bangkai Raksasa (PUTIH) */
+        #bangkai {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        #bangkai .detail-header-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px; 
+        }
+        #bangkai .detail-title {
+            font-size: 48px; 
+            font-weight: 600;
+            line-height: 1;
+            max-width: 60%; 
+            color: #000000;
+        }
+        #bangkai .detail-intro-text {
+            font-size: 18px;
+            font-weight: 400;
+            max-width: 40%; 
+            color: #000000;
+            padding-top: 5px;
+        }
+        #bangkai .detail-content-container {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        #bangkai .detail-image-left {
+            height: 320px;
+			width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        }
+        #bangkai .detail-image-right {
+            height: 320px;
+			width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        }  
+		#bangkai .description-text-block {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #000000;
+			
+		
+		}
+        #bangkai .detail-image-left { background-image: url("IMG/bangkai2.jpeg"); }
+        #bangkai .detail-image-right { background-image: url("IMG/bangkai1.jpeg"); }
+
+		/* [BARU] Menengahkan layout 2 kolom untuk Edelweiss dan Anggrek Harimau pada Desktop */
+		
+        #edelweiss .new-description-layout,
+        #harimau .new-description-layout {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 70px;
+            width: 80%; /* Batasi lebar kontainer (ganti sesuai keinginan) */
+            max-width: 900px; /* Tetapkan lebar maksimal */
+            margin: 0 auto; /* MENENGAKHKAN KONTENER */
+            align-items: center;
+            justify-content: center;
+        }
+		
+        /* [12.0] Responsiveness Sederhana untuk Mobile/Tablet */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 10px 20px;
+            }
+            .navbar nav {
+                display: none; 
+            }
+            .section-detail, .section-tanaman-langka {
+                flex-direction: column;
+                padding: 40px 20px;
+                min-height: auto;
+                gap: 30px;
+            }
+
+            /* Landing Page */
+            .section-tanaman-langka .content-left,
+            .section-tanaman-langka .content-right {
+                max-width: 100%;
+            }
+            .section-tanaman-langka h1 {
+                font-size: 50px;
+                line-height: 1.1;
+                margin-bottom: 10px;
+            }
+            .main-image-tanaman-langka {
+                height: 300px;
+                margin-top: 20px;
+            }
+
+            /* Header/Title */
+            .detail-header-container, 
+            .detail-header-container-center, 
+            .detail-header-container-left, 
+            .detail-header-container-right,
+            .detail-header-container-center-box,
+            .detail-header-container-center-thin {
+                flex-direction: column;
+                margin-bottom: 15px;
+            }
+            .detail-title, .detail-title-right, .detail-title-left, .detail-title-left-box, .detail-title-left-bangkit {
+                font-size: 40px;
+                margin-bottom: 10px !important;
+                max-width: 100%;
+            }
+            .detail-intro-text, .detail-intro-text-left, .detail-intro-text-right, .detail-intro-text-right-bangkit {
+                max-width: 100% !important;
+                text-align: left !important;
+                font-size: 15px;
+                padding-top: 0;
+            }
+
+            /* Content Layout (Image & Text side-by-side) */
+            .detail-content-container,
+            .detail-content-container-reverse,
+            .detail-content-container-text-box,
+            .detail-content-container-single,
+            .detail-content-container-single-reverse,
+            .detail-content-container-single-full {
+                display: flex;
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            /* Nested Grid for Rafflesia/Anggrek Hitam */
+            #rafflesia .detail-content-container { grid-template-columns: 1fr; }
+            #anggrek-hitam .detail-content-container-reverse { grid-template-columns: 1fr; }
+
+            .detail-description-grid {
+                display: flex;
+                flex-direction: column;
+                gap: 25px;
+            }
+            #edelweiss .detail-description-grid { 
+                flex-direction: column;
+            }
+
+
+            /* Image and Text Blocks */
+            .detail-image-left, .detail-image-right, 
+            .circle-image-large, .main-image-fill, .main-image-fill-damar, 
+            .main-image-full, .circle-image-mixed {
+                width: 100% !important;
+                height: 300px !important;
+                border-radius: 10px !important;
+                margin: 0 !important;
+                order: 1 !important; /* Pastikan gambar selalu di atas teks di mobile */
+            }
+            
+            .description-text-block,
+            .description-text-block-kantong,
+            .description-text-block-bangkai {
+                order: 2 !important; /* Pastikan teks selalu di bawah gambar di mobile */
+                width: 100% !important;
+                max-width: 100% !important;
+                padding: 25px !important;
+            }
+
+            /* Adjustments for Cendana */
+            #cendana .main-image-fill {
+                order: 1 !important;
+                width: 100% !important;
+            }
+            #cendana .description-text-block {
+                order: 2 !important;
+                text-align: left !important;
+			}	
+			/* [13.0] Footer Styles (Diperbarui untuk 4 Kolom, Tanpa Logo/Login) */
+#footer-section {
+    padding: 60px 80px; 
+    color: #fff; 
+    /* Pastikan warna latar belakang adalah .dark-green-bg */
+}
+
+.footer-container {
+    display: flex; 
+    justify-content: space-between; 
+    gap: 40px; /* Jarak antar kolom lebih besar */
+    max-width: 1200px; 
+    margin: 0 auto; 
+    text-align: left; 
+}
+
+.footer-col {
+    /* Properti dasar: semua kolom fleksibel */
+    flex: 1; 
+    max-width: none; /* Reset max-width general */
+}
+
+/* Tiga Kolom Konten Utama (akan membagi ruang sisa secara merata) */
+.footer-about-col, 
+.footer-contact-col, 
+.footer-social-col {
+    /* Beri fleksibilitas untuk membagi ruang yang tersisa setelah Komentar */
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: auto; 
+    max-width: 260px; 
+}
+
+/* Kolom 4: Form Komentar Styling - Dibuat lebih kecil */
+.footer-comment-col {
+    flex-basis: 200px; /* Memberikan basis yang lebih kecil */
+    max-width: 200px; /* Memastikan lebar maksimum yang kecil */
+    flex-grow: 0; /* Agar tidak membesar melebihi max-width */
+    flex-shrink: 0;
+}
+
+/* --- Style Logo dan Login Dihapus --- */
+
+/* Gaya Umum untuk Judul dan Teks */
+.footer-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+.footer-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #DCE5D8; 
+    margin-bottom: 15px;
+    max-width: none;
+}
+.footer-contact-col .footer-text, 
+.footer-social-col .footer-text {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+/* Kolom Sosial Media */
+.social-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.social-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    color: #fff; 
+    font-size: 20px;
+}
+
+/* Form Komentar Styling */
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 8px; 
+    background-color: #DCE5D8; 
+    color: #333;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+.comment-form input[type="text"]:focus,
+.comment-form input[type="email"]:focus,
+.comment-form textarea:focus {
+    outline: 2px solid #DCE5D8; /* Efek fokus */
+}
+
+.comment-form .submit-button {
+    width: 100%;
+    background-color: #f7f7f7; 
+    color: #527B50; 
+    border: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* [12.0] Responsiveness Sederhana untuk Mobile/Tablet */
+@media (max-width: 768px) {
+    #footer-section {
+        padding: 40px 20px;
+    }
+    .footer-container {
+        flex-direction: column; 
+        gap: 30px;
+    }
+    .footer-col {
+        max-width: 100%; 
+    }
+    /* Urutan mobile */
+    .footer-comment-col { order: 1; }
+    .footer-about-col { order: 2; }
+    .footer-contact-col { order: 3; }
+    .footer-social-col { order: 4; }
+}
+    </style>
+</head>
+<body>
+
+    <!-- [1.0] BAGIAN HEADER/NAVIGASI -->
+    <header class="navbar">
+        <div class="logo-container">
+            <div class="logo-hand"></div>
+            <div class="logo-text"></div>
+        </div>
+        <nav>
+            <a href="#beranda">Beranda</a>
+            <a href="#jenis">Jenis</a>
+            <a href="#hubungi-kami">Hubungi kami</a>
+        </nav>
+    </header>
+    
+    <!-- [2.0] BAGIAN 1: INTRO/LANDING PAGE (ID: beranda) -->
+    <section id="beranda" class="section-tanaman-langka white-bg">
+        <div class="content-left">
+            <h1>
+                <span class="tanaman-black">Tanaman</span> <br>
+                <span class="langka-green">Langka</span>
+            </h1>
+            <p class="dark-text">Tanaman langka adalah tumbuhan yang populasinya sangat kecil dan persebarannya terbatas, biasanya karena habitatnya yang spesifik atau ancaman seperti perusakan lingkungan. Oleh sebab itu, tanaman jenis ini dilindungi untuk mencegah kepunahan.</p>
+            <div class="intro-images">
+                <div class="circle-image-small"></div>
+                <div class="circle-image-small"></div>
+            </div>
+            <p class="intro-caption">Berikut adalah beberapa contoh tanaman langka yang ada di nusantara</p>
+        </div>
+        <div class="content-right">
+            <div class="main-image-tanaman-langka"></div>
+        </div>
+    </section>
+
+    <hr class="separator-line">
+
+    <!-- [3.0] BAGIAN 2: RAFFLESIA ARNOLDII (HIJAU TUA) -->
+    <section id="rafflesia" class="section-detail dark-green-bg">
+        <div class="detail-header-container">
+            <h2 class="detail-title white-text">Rafflesia Arnoldii</h2>
+            <p class="detail-intro-text soft-text">Rafflesia Arnoldi adalah bunga parasit raksasa yang merupakan bunga tunggal terbesar di dunia.<p>
+        </div>
+        
+        <!-- NEW LAYOUT: Dua Gambar di Kiri, Teks Deskripsi di Kanan -->
+        <div class="detail-description-grid">
+            <div class="detail-content-container">
+                <div class="detail-image-left"></div>
+                <div class="detail-image-right"></div>
+            </div>
+            <div class="description-text-block soft-text">
+                <p>Bunga ini menjadi indikator penting bagi kesehatan ekosistem dan daya tarik utama untuk ekowisata. Ciri khasnya adalah tidak memiliki akar atau daun dan mengeluarkan bau busuk. Tumbuhan ini merupakan flora endemik Sumatra. </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [4.0] BAGIAN 3: ANGGREK HITAM (PUTIH) -->
+    <section id="anggrek-hitam" class="section-detail white-bg">
+        <div class="detail-header-container-center">
+            <h2 class="detail-title-right">Anggrek Hitam</h2>
+			<p class="detail-intro-text-left dark-text">Anggrek Hitam adalah flora yang unik karena bibir bunganya berwarna hitam pekat.</p>
+        </div>
+        
+        <!-- NEW LAYOUT: Dua Gambar di Kanan, Teks Deskripsi di Kiri -->
+        <div class="detail-description-grid">
+            <div class="description-text-block dark-text">
+                <p>Anggrek ini memiliki nilai konservasi yang sangat tinggi dan berfungsi sebagai indikator penting bagi kelestarian hutan. Ciri utamanya adalah bibir bunga yang berwarna hitam pekat. Sebagai tumbuhan endemik, Anggrek Hitam hanya bisa ditemukan di Pulau Kalimantan. </p>
+            </div>
+            <div class="detail-content-container-reverse">
+                <div class="detail-image-left"></div>
+                <div class="detail-image-right"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- [5.0] BAGIAN 4: EDELWEISS JAWA (PUTIH) - Teks dan Gambar Berdampingan dengan Proporsi Baru -->
+   <section id="edelweiss" class="section-detail white-bg **main-layout-fix**"> 
+        
+        <div class="detail-header-container-left">
+            <h2 class="detail-title-right">Edelweiss <br> Jawa</h2>
+        </div>
+        
+        <div class="new-description-layout"> 
+            <div class="circle-image"></div>
+            <div class="description-text-block">
+                <p>Edelweiss Jawa adalah flora endemik Nusantara yang dikenal sebagai "bunga abadi" karena bunganya tidak mudah layu. Hanya ditemukan di dataran tinggi pegunungan, ciri-cirinya ditutupi bulu halus, dan sangat tahan terhadap cuaca ekstrem. Bunga ini memiliki peran penting sebagai indikator kesehatan ekosistem. </p>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="cendana" class="section-detail dark-green-bg"> 
+        <div class="detail-content-container-single">
+            <div class="main-image-fill"></div>
+            <div class="cendana-text-group">
+                <h2 class="detail-title-right white-text">Cendana</h2>
+                <p class="description-text-block soft-text">Pohon Cendana  adalah sejenis pohon hemiparasit yang terkenal karena kayunya yang sangat harum dan bernilai tinggi. Pohon ini memiliki manfaat penting karena kayu dan minyaknya digunakan secara luas dalam industri parfum, aromaterapi, dan ukiran. Ciri-ciri utamanya adalah pertumbuhannya yang sangat lambat, dan bunganya berbentuk kecil seperti lonceng. Tumbuhan ini merupakan flora endemik asli Nusa Tenggara Timur, terutama dari Pulau Timor. </p>
+            </div>
+        </div>
+    </section>
+    
+   <section id="damar" class="section-detail white-bg">
+        
+        <div class="damar-content-wrapper"> 
+            
+            <div class="detail-content-container-single"> 
+                
+                <div class="damar-text-group">
+                    <h2 class="detail-title-left-box">Pohon Damar</h2>
+                    <p class="description-text-block dark-text">Pohon Damar adalah pohon berukuran besar yang terkenal karena menghasilkan getah yang dikenal sebagai kopal. Getah memiliki manfaat penting sebagai bahan dasar untuk pernis dan lak, kayunya sering digunakan sebagai bahan bangunan. Memiliki ciri-ciri dapat tumbuh sangat tinggi, berdaun lebat, dan getahnya akan mengeras jika terkena udara. Tumbuhan ini merupakan flora endemik yang berasal dari Asia Tenggara, dengan persebaran luas di Indonesia, terutama di wilayah Papua. </p>
+                </div>
+                
+                <div class="main-image-fill-damar"></div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- [8.0] BAGIAN 7: KANTONG SEMAR (PUTIH) - Teks di Samping Gambar Kiri -->
+    <section id="kantong-semar" class="section-detail white-bg">
+        <div class="detail-header-container-center">
+            <h2 class="detail-title-center">Kantong Semar</h2>
+        </div>
+        
+        <!-- NEW LAYOUT: Gambar Kiri (Kecil), Teks Deskripsi (Kotak) di Kanan (Lebih Besar) -->
+        <div class="detail-content-container-text-box">
+            <div class="detail-image-left"></div>
+            <div class="description-text-block-kantong">
+                <p>Kantong Semar tumbuhan karnivora tropis yang dikenal karena menjebak dan mencerna serangga di dalam kantongnya. Manfaatnya sebagai objek penelitian ilmiah dan indikator penting kelestarian ekosistem. Ciri khasnya daunnya yang termodifikasi menjadi kantong penangkap mangsa. Tumbuhan ini berasal dari wilayah tropis, dengan pusat terbesar di Kalimantan dan Sumatra. </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [9.0] BAGIAN 8: ANGGREK HARIMAU (HIJAU TUA) -->
+     <section id="harimau" class="section-detail dark-green-bg **main-layout-fix**"> 
+        
+        <div class="detail-header-container-left">
+            <h2 class="detail-title-right">Anggrek <br> Harimau</h2>
+        </div>
+        
+        <div class="new-description-layout"> 
+            <div class="circle-image"></div>
+            <div class="description-text-block">
+                <p>Anggrek Harimau adalah anggrek epifit yang dikenal spesies anggrek terbesar di dunia. Manfaat utama sebagai tanaman hias yang sangat dihargai karena ukurannya yang impresif dan keindahannya. Ciri utamanya bunga berwarna dasar kuning atau hijau dengan bintik-bintik cokelat atau ungu tua yang menyerupai motif kulit harimau. Tumbuhan ini flora asli dari wilayah tropis Asia Tenggara, termasuk Indonesia. </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [10.0] BAGIAN 9: ANGGREK JAMRUD (PUTIH) -->
+   <section id="jamrud" class="section-detail white-bg"> 
+        <div class="detail-content-container-single">
+            <div class="main-image-fill"></div>
+            <div class="jamrud-text-group">
+                <h2 class="detail-title-right black-text">Anggrek Jamrud</h2>
+                <p class="description-text-block soft-text">Anggrek Jamrud adalah sejenis anggrek epifit yang dikenal karena keindahan warnanya. Anggrek ini memiliki manfaat sebagai tanaman hias yang sangat dicari dan berperan penting dalam ekosistem sebagai bagian dari keanekaragaman hayati. Ciri utamanya adalah kelopak bunga berwarna kuning kehijauan dengan bintik-bintik keunguan, serta bentuknya yang unik. Tumbuhan ini merupakan flora endemik Papua dan Maluku serta daerah sekitarnya. </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- [11.0] BAGIAN 10: BUNGA BANGKAI RAKSASA (PUTIH) - Teks di Samping Gambar Kanan -->
+    <section id="bangkai" class="section-detail white-bg">
+        <div class="detail-header-container">
+            <h2 class="detail-title black-text">Bunga Bangkai Raksasa</h2>
+            <p class="detail-intro-text soft-text">Bunga Bangkai Raksasa adalah tumbuhan endemik yang dikenal karena memiliki bunga majemuk terbesar di dunia. </p>
+        </div>
+        
+        <!-- NEW LAYOUT: Dua Gambar di Kiri, Teks Deskripsi di Kanan -->
+        <div class="detail-description-grid">
+            <div class="detail-content-container">
+                <div class="detail-image-left"></div>
+                <div class="detail-image-right"></div>
+            </div>
+            <div class="description-text-block soft-text">
+                <p>Bunga ini memiliki manfaat penting sebagai daya tarik dalam penelitian serta indikator bagi kealamian ekosistem hutan. Ciri utamanya ukurannya yang kolosal, tongkol menjulang yang dikelilingi seludang bunga, dan bau busuk menyengat yang keluar saat mekar untuk menarik serangga penyerbuk. Merupakan flora asli dan hanya ditemukan di hutan hujan Sumatra, Indonesia. </p>
+            </div>
+        </div>
+    </section>
+	<section id="footer-section" class="dark-green-bg">
+        <div class="footer-container">
+            
+            <div class="footer-col footer-about-col">
+                <h3 class="footer-title">TENTANG KAMI</h3>
+                <p class="footer-text">Kami adalah tim yang peduli pada kekayaan flora Indonesia. Melalui web ini, kami berupaya menjadi sumber informasi tepercaya tentang tanaman langka untuk meningkatkan kesadaran dan menginspirasi tindakan konservasi.</p>
+            </div>
+
+            <div class="footer-col footer-contact-col" id="hubungi-kami">
+                <h3 class="footer-title">HUBUNGI KAMI</h3>
+                <p class="footer-text contact-detail">langkahhijau@gmail.com</p>
+                <p class="footer-text contact-detail">Jl. Tanimbar No.22, Kasin, Kec. Klojen, <br>Kota Malang, Jawa Timur 65117</p>
+                <p class="footer-text contact-detail">+62 813-3565-5566</p>
+                <p class="footer-text contact-detail">+62 877-8861-9414</p>
+            </div>
+
+            <div class="footer-col footer-social-col">
+                <h3 class="footer-title">IKUTI KAMI</h3>
+                
+                <div class="social-item">
+                    <i class="social-icon fa-brands fa-x-twitter"></i> 
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+                <div class="social-item">
+                     <i class="social-icon fa-brands fa-instagram"></i>
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+                <div class="social-item">
+                    <i class="social-icon fa-brands fa-facebook-f"></i>
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+            </div>
+
+            <div class="footer-col footer-comment-col">
+                <h3 class="footer-title">TAMBAH KOMENTAR</h3>
+                <form class="comment-form">
+                    <input type="text" placeholder="Nama">
+                    <input type="email" placeholder="Email">
+                    <input type="text" placeholder="Komentar" style="height: 50px;">
+                    <button type="submit" class="submit-button">Kirim</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+	
+</body>
+</html>

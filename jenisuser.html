@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jenis Tanaman Langka - Langkaku</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* [0.0] Global Reset & Body Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #527B50;
+            line-height: 1.6;
+            background-color: #fff;
+            scroll-behavior: smooth;
+            font-size: 12px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Utility Colors - Nuansa olive/slate green */
+        .dark-green-bg { background-color: #527B50; color: #fff; }
+        .white-bg { background-color: #ffffff; color: #000000; }
+        .white-text { color: #fff !important; }
+        .soft-text { color: #ffffff; }
+        .dark-text { color: #000000; }
+
+        /* [1.0] Navbar/Header Styling */
+        .navbar {
+            display: flex;
+            justify-content: flex-start; /* Diubah: Mengubah penyejajaran untuk menempatkan logo dan pencarian di awal */
+            align-items: center;
+            padding: 5px 80px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        /* FIX: Menambahkan flex untuk memastikan penyejajaran vertikal */
+        .navbar nav {
+            margin-left: auto; /* Diubah: Mendorong nav ke kanan jauh */
+            display: flex;
+            align-items: center; 
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            font-size: 40px;
+            font-weight: 800;
+            color: #527B50;
+        }
+
+        .logo-hand {
+            width: 70px;
+            height: 70px;
+            background-image: url("IMG/LOGO.JPG");
+            background-size: contain;
+            background-repeat: no-repeat;
+            margin-right: 8px;
+        }
+
+        .navbar nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 35px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .navbar nav a:hover {
+            color: #527B50;
+        }
+
+        /* --- NEW: Search Button Styling --- */
+        .search-container {
+            position: relative;
+            margin-left: 20px; /* Jarak antara logo dan pencarian */
+            margin-right: 40px; /* Jarak dari nav */
+            display: flex; /* Untuk menyejajarkan ikon dan input */
+            align-items: center;
+        }
+
+        .search-icon {
+            font-size: 18px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .search-icon:hover {
+            color: #527B50;
+        }
+
+        .search-input {
+            position: static; /* Diubah: Mengubah dari absolute agar mengikuti flow */
+            transform: none; /* Diubah: Menghapus transformasi */
+            width: 200px;
+            height: 35px;
+            padding: 0 10px; /* Diubah: Mengurangi padding kanan */
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            background-color: #fff;
+            font-size: 14px;
+            transition: width 0.3s ease;
+            opacity: 1; /* Diubah: Selalu terlihat */
+            pointer-events: auto; /* Diubah: Selalu dapat diklik */
+            margin-left: 10px; /* Jarak dari ikon pencarian */
+        }
+        
+        /* Hapus aturan .search-container.active */
+
+        .search-input:focus {
+            outline: none;
+            border-color: #527B50;
+        }
+        
+        /* Hapus ikon silang */
+        .cancel-search {
+            display: none !important; /* Diubah: Hapus ikon silang */
+        }
+        /* --- END NEW: Search Button Styling --- */
+
+        /* --- NEW: User Avatar in Navbar Styling (Dikecilkan) --- */
+        .user-avatar-link {
+            margin-left: 35px;
+            padding: 0;
+            border-radius: 50%;
+            /* Ukuran avatar 35px */
+            height: 35px;
+            width: 35px;
+
+            /* Tetap menggunakan inline-flex di sini, meskipun parent sudah flex, untuk memastikan centering internal */
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+
+        /* Ganti warna border saat hover */
+        .user-avatar-link:hover {
+            border-color: #527B50;
+            background-color: transparent;
+        }
+
+        .user-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Memastikan gambar mengisi lingkaran */
+            border-radius: 50%;
+            background-color: #f0f0f0; /* Warna latar belakang jika gambar tidak ditemukan */
+        }
+        /* --- END NEW: User Avatar in Navbar Styling --- */
+
+        /* Separator Line */
+        .separator-line {
+            border: 0;
+            height: 1px;
+            background-color: #ececec;
+        }
+
+        /* [5.0] Section Jenis: Daftar Jenis Tanaman */
+        .section-jenis {
+            padding: 40px 80px;
+            text-align: center;
+        }
+
+        .jenis-title {
+            font-size: 35px;
+            font-weight: 700;
+            color: #527B50;
+            margin-bottom: 10px;
+        }
+
+        .jenis-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 50px;
+        }
+
+        .jenis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .tanaman-card {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .tanaman-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .tanaman-card h3 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #000;
+            margin: 20px 20px 10px 20px;
+        }
+
+        .tanaman-card p {
+            font-size: 12px;
+            color: #666;
+            margin: 0 20px 20px 20px;
+            line-height: 1.5;
+        }
+
+        .tanaman-card-link {
+            text-decoration: none;
+        }
+
+        .artikel-container {
+            display: none;
+            background: #f9f9f9;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 40px;
+            text-align: left;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .artikel-container.show {
+            display: block;
+        }
+
+        
+
+        .artikel-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .artikel-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            margin-right: 30px;
+            flex-shrink: 0;
+        }
+
+        .artikel-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #527B50;
+            margin-bottom: 10px;
+        }
+
+        .artikel-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .artikel-content {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        .close-artikel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #527B50;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-artikel:hover {
+            background: #3e5f3e;
+        }
+
+        /* [13.0] Footer Styles (Diperbarui untuk 4 Kolom, Tanpa Logo/Login) */
+#footer-section {
+    padding: 60px 80px; 
+    color: #fff; 
+    /* Pastikan warna latar belakang adalah .dark-green-bg */
+}
+
+.footer-container {
+    display: flex; 
+    justify-content: space-between; 
+    gap: 70px; /* Jarak antar kolom lebih besar */
+    max-width: 1200px; 
+    margin: 0 auto; 
+    text-align: left; 
+}
+
+.footer-col {
+    /* Properti dasar: semua kolom fleksibel */
+    flex: 1; 
+    max-width: none; /* Reset max-width general */
+}
+
+/* Tiga Kolom Konten Utama (akan membagi ruang sisa secara merata) */
+.footer-about-col, 
+.footer-contact-col, 
+.footer-social-col {
+    /* Beri fleksibilitas untuk membagi ruang yang tersisa setelah Komentar */
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: auto; 
+    max-width: 260px; 
+}
+
+/* Kolom 4: Form Komentar Styling - Dibuat lebih kecil */
+.footer-comment-col {
+    flex-basis: 200px; /* Memberikan basis yang lebih kecil */
+    max-width: 200px; /* Memastikan lebar maksimum yang kecil */
+    flex-grow: 0; /* Agar tidak membesar melebihi max-width */
+    flex-shrink: 0;
+}
+
+/* --- Style Logo dan Login Dihapus --- */
+
+/* Gaya Umum untuk Judul dan Teks */
+.footer-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+.footer-text {
+    font-size: 14px;
+	font-weight: 200;
+    line-height: 1.8;
+    color: #fff; 
+    margin-bottom: 15px;
+    max-width: none;
+}
+.footer-contact-col .footer-text, 
+.footer-social-col .footer-text {
+    color: #ffffff;
+    margin-bottom: 10px;
+}
+
+/* Kolom Sosial Media */
+.social-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.social-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 15px;
+    color: #fff; 
+    font-size: 20px;
+}
+
+/* Form Komentar Styling */
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 8px; 
+    background-color: #DCE5D8; 
+    color: #333;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+.comment-form input[type="text"]:focus,
+.comment-form input[type="email"]:focus,
+.comment-form textarea:focus {
+    outline: 2px solid #DCE5D8; /* Efek fokus */
+}
+
+.comment-form .submit-button {
+    width: 100%;
+    background-color: #f7f7f7; 
+    color: #527B50; 
+    border: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+/* [12.0] Responsiveness Sederhana untuk Mobile/Tablet */
+@media (max-width: 768px) {
+    #footer-section {
+        padding: 40px 20px;
+    }
+    .footer-container {
+        flex-direction: column; 
+        gap: 30px;
+    }
+    .footer-col {
+        max-width: 100%; 
+    }
+    /* Urutan mobile */
+    .footer-comment-col { order: 1; }
+    .footer-about-col { order: 2; }
+    .footer-contact-col { order: 3; }
+    .footer-social-col { order: 4; }
+}
+
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 5px 40px;
+            }
+
+            .section-jenis {
+                padding: 60px 40px;
+            }
+
+            .jenis-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 25px;
+            }
+
+            .artikel-container {
+                padding: 30px;
+            }
+
+            .artikel-image {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                font-size: 14px;
+            }
+
+            .navbar {
+                padding: 10px 20px;
+                flex-direction: column;
+                gap: 10px;
+                /* Sesuaikan agar logo dan pencarian tetap sejajar di mobile */
+                justify-content: center;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+            /* Menyesuaikan posisi di mobile agar tidak bertabrakan dengan flex-direction: column di .navbar */
+            .logo-container, .search-container {
+                margin: 0 10px;
+            }
+            .navbar nav {
+                margin-left: 0; /* Navigasi kembali ke tengah/standar di mobile */
+                margin-top: 10px;
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .navbar nav a {
+                margin-left: 0;
+                font-size: 12px;
+            }
+
+            .section-jenis {
+                padding: 40px 20px;
+            }
+
+            .jenis-title {
+                font-size: 28px;
+            }
+
+            .jenis-subtitle {
+                font-size: 14px;
+                margin-bottom: 40px;
+            }
+
+            .jenis-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                gap: 20px;
+            }
+
+            .tanaman-card h3 {
+                font-size: 18px;
+            }
+
+            .tanaman-card p {
+                font-size: 13px;
+            }
+
+            .artikel-container {
+                padding: 25px;
+                margin-top: 30px;
+            }
+
+            .artikel-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .artikel-image {
+                width: 100px;
+                height: 100px;
+            }
+
+            .artikel-title {
+                font-size: 24px;
+            }
+
+            .artikel-subtitle {
+                font-size: 14px;
+            }
+
+            .artikel-content {
+                font-size: 14px;
+            }
+
+            .close-artikel {
+                width: 35px;
+                height: 35px;
+                font-size: 18px;
+            }
+
+            .footer {
+                flex-direction: column;
+                padding: 30px 20px;
+                gap: 30px;
+            }
+
+            .footer-column {
+                width: 100%;
+            }
+
+            .footer h3 {
+                font-size: 16px;
+            }
+
+            .footer p {
+                font-size: 14px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 10px 15px;
+            }
+
+            .logo-container {
+                font-size: 24px;
+            }
+
+            .logo-hand {
+                width: 40px;
+                height: 40px;
+            }
+
+            .navbar nav a {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+
+            .admin-link {
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+
+            .section-jenis {
+                padding: 30px 15px;
+            }
+
+            .jenis-title {
+                font-size: 24px;
+            }
+
+            .jenis-subtitle {
+                font-size: 13px;
+                margin-bottom: 30px;
+            }
+
+            .jenis-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .tanaman-card {
+                max-width: 100%;
+            }
+
+            .card-image {
+                height: 150px;
+            }
+
+            .tanaman-card h3 {
+                font-size: 16px;
+                margin: 15px 15px 8px 15px;
+            }
+
+            .tanaman-card p {
+                font-size: 12px;
+                margin: 0 15px 15px 15px;
+            }
+
+            .artikel-container {
+                padding: 20px;
+                margin-top: 20px;
+            }
+
+            .artikel-title {
+                font-size: 20px;
+            }
+
+            .artikel-content {
+                font-size: 13px;
+            }
+
+            .footer {
+                padding: 20px 15px;
+            }
+
+            .social img {
+                width: 20px;
+                height: 20px;
+            }
+        }
+    </style>
+
+    <script>
+        // Fungsi untuk menampilkan artikel saat card diklik
+        function showArtikel(tanamanId) {
+            // Sembunyikan semua artikel terlebih dahulu
+            const allArticles = document.querySelectorAll('.artikel-container');
+            allArticles.forEach(article => {
+                article.classList.remove('show');
+            });
+
+            // Tampilkan artikel yang dipilih
+            const selectedArticle = document.getElementById('artikel-' + tanamanId);
+            if (selectedArticle) {
+                selectedArticle.classList.add('show');
+                // Scroll ke artikel
+                selectedArticle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        // Fungsi untuk menutup artikel
+        function closeArtikel(tanamanId) {
+            const article = document.getElementById('artikel-' + tanamanId);
+            if (article) {
+                article.classList.remove('show');
+            }
+        }
+
+        // Event listener untuk card clicks
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.tanaman-card');
+            cards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const tanamanId = this.getAttribute('data-tanaman');
+                    showArtikel(tanamanId);
+                });
+            });
+
+            // Search functionality - Diperbarui
+            const searchIcon = document.querySelector('.search-icon');
+            // const searchContainer = document.querySelector('.search-container'); // Dihapus
+            const searchInput = document.querySelector('.search-input');
+
+            searchIcon.addEventListener('click', function() {
+                // searchContainer.classList.toggle('active'); // Dihapus
+                // if (searchContainer.classList.contains('active')) { // Dihapus
+                    searchInput.focus();
+                // } // Dihapus
+            });
+
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch(searchInput.value.trim());
+                }
+            });
+
+            function performSearch(query) {
+                if (!query) return;
+
+                const plantNames = {
+                    'rafflesia': 'rafflesia.html',
+                    'rafflesia arnoldii': 'rafflesia.html',
+                    'anggrek hitam': 'anggrekhitam.html',
+                    'edelweis': 'edelweis.html',
+                    'kantong semar': 'kantongsemar.html',
+                    'cendana': 'cendana.html',
+                    'anggrek harimau': 'anggrekharimau.html',
+                    'bunga bangkai': 'bungabangkai.html',
+                    'bunga bangkai raksasa': 'bungabangkai.html',
+                    'anggrek jamrud': 'anggrekjamrud.html',
+                    'pohon damar': 'pohondamar.html'
+                };
+
+                const pageUrl = plantNames[query.toLowerCase()];
+                if (pageUrl) {
+                    window.location.href = pageUrl;
+                } else {
+                    alert('Tanaman tidak ditemukan. Coba cari dengan nama yang tepat.');
+                }
+            }
+        });
+    </script>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <div class="logo-hand"></div>
+            <div class="logo-text"></div>
+        </div>
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Cari tanaman...">
+            </div>
+        <nav>
+            <a href="pjblluser.html#beranda">Beranda</a>
+            <a href="jenisuser.html#jenis">Jenis</a>
+            <a href="pjblluser.html#hubungi-kami">Hubungi kami</a>
+            <a href="profiluser.html" class="user-avatar-link" title="Daftar/Masuk">
+                <img src="IMG/muka.jpeg" alt="Avatar Pengguna" class="user-avatar-img">
+            </a>
+
+        </nav>
+    </header>
+
+    <section id="jenis" class="section-jenis">
+        <h2 class="jenis-title">Jenis Tanaman Langka</h2>
+        <p class="jenis-subtitle">Klik pada salah satu tanaman untuk melihat selengkapnya</p>
+
+        <div class="jenis-grid">
+            <a href="rafflesia.html" class="tanaman-card-link">
+                <div class="tanaman-card" data-tanaman="rafflesia">
+                    <div class="card-image" style="background-image: url('IMG/raflesia1.jpeg');"></div>
+                    <h3>Rafflesia Arnoldii</h3>
+                    <p>Bunga parasit raksasa terbesar di dunia yang hanya ditemukan di Sumatra.</p>
+                </div>
+            </a>
+
+            <a href="anggrekhitam.html" class="tanaman-card-link">
+                <div class="tanaman-card" data-tanaman="anggrek-hitam">
+                    <div class="card-image" style="background-image: url('IMG/hitams.jpeg');"></div>
+                    <h3>Anggrek Hitam</h3>
+                    <p>Anggrek langka dengan bibir bunga berwarna hitam pekat, endemik Kalimantan.</p>
+                </div>
+            </a>
+
+            <a href="edelweis.html" class="tanaman-card-link">
+                <div class="tanaman-card" data-tanaman="edelweis">
+                    <div class="card-image" style="background-image: url('IMG/edelweis2.JPEG');"></div>
+                    <h3>Edelweis</h3>
+                    
+                    <p>Bunga abadi yang tumbuh di pegunungan tinggi, dikenal sebagai Leontopodium alpinum.</p>
+                </div>
+            </a>
+
+            <a href="kantongsemar.html" class="tanaman-card-link">
+                <div class="tanaman-card" data-tanaman="kantong-semar">
+                    <div class="card-image" style="background-image: url('IMG/semarr.jpeg');"></div>
+                    <h3>Kantong Semar</h3>
+                    <p>Tanaman karnivora yang menangkap serangga dengan kantongnya yang unik, dikenal sebagai Nepenthes spp.</p>
+                </div>
+            </a>
+
+            <a href="cendana.html" class="tanaman-card-link">
+                <div class="tanaman-card" data-tanaman="cendana">
+                    <div class="card-image" style="background-image: url('IMG/cendana.jpeg');"></div>
+                    <h3>Cendana</h3>
+                    <p>Cendana adalah pohon penghasil kayu cendana dan minyak cendana, dikenal sebagai Santalum album. </p>
+                </div>
+            
+            <a href="anggrekharimau.html" class="tanaman-card-link">
+                <div class="tanaman-card" data-tanaman="anggrek-harimau">
+                    <div class="card-image" style="background-image: url('IMG/harimau.jpeg');"></div>
+                    <h3>Anggrek Harimau</h3>
+                    <p>Anggrek Harimau adalah salah satu anggrek terbesar yang dapat ditemukan di dunia, dikenal sebagai Grammatophyllum speciosum.</p>
+                </div>
+            </a>
+
+            <a href="bungabangkai.html" class="tanaman-card-link">
+                <div class="tanaman-card" data-tanaman="bangkai-raksasa">
+                    <div class="card-image" style="background-image: url('IMG/bangkai2.jpeg');"></div>
+                    <h3>Bunga Bangkai Raksasa</h3>
+                    <p>Bunga parasit raksasa dengan bau busuk yang menarik serangga penyerbuk, dikenal sebagai Amorphophallus titanum.</p>
+                </div>
+            </a>
+
+            <a href="anggrekjamrud.html" class="tanaman-card-link">
+                <div class="tanaman-card" data-tanaman="anggrek-jamrud">
+                    <div class="card-image" style="background-image: url('IMG/jamrud.webp');"></div>
+                    <h3>Anggrek Jamrud</h3>
+                    <p>Anggrek eksotis dengan bunga berwarna hijau zamrud yang unik, dikenal sebagai Paphiopedilum rothschildianum.</p>
+                </div>
+            </a>
+
+            <a href="pohondamar.html" class="tanaman-card-link">
+                <div class="tanaman-card" data-tanaman="pohon-damar">
+                    <div class="card-image" style="background-image: url('IMG/damar.webp');"></div>
+                    <h3>Pohon Damar</h3>
+                    <p>Pohon damar pohon asli Indonesia yang menghasilkan getah untuk industri dan kayu berkualitas.</p>
+                </div>
+            </a>
+        </div>
+
+		
+    </section>
+
+     <section id="footer-section" class="dark-green-bg">
+        <div class="footer-container">
+            
+            <div class="footer-col footer-about-col">
+                <h3 class="footer-title">TENTANG KAMI</h3>
+                <p class="footer-text">Kami adalah tim yang peduli pada kekayaan flora Indonesia. Melalui web ini, kami berupaya menjadi sumber informasi tepercaya tentang tanaman langka untuk meningkatkan kesadaran dan menginspirasi tindakan konservasi.</p>
+            </div>
+
+            <div class="footer-col footer-contact-col" id="hubungi-kami">
+                <h3 class="footer-title">HUBUNGI KAMI</h3>
+                <p class="footer-text contact-detail">langkahhijau@gmail.com</p>
+                <p class="footer-text contact-detail">Jl. Tanimbar No.22, Kasin, Kec. Klojen, <br>Kota Malang, Jawa Timur 65117</p>
+                <p class="footer-text contact-detail">+62 813-3565-5566</p>
+                <p class="footer-text contact-detail">+62 877-8861-9414</p>
+            </div>
+
+            <div class="footer-col footer-social-col">
+                <h3 class="footer-title">IKUTI KAMI</h3>
+                
+                <div class="social-item">
+                    <i class="social-icon fa-brands fa-x-twitter"></i> 
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+                <div class="social-item">
+                     <i class="social-icon fa-brands fa-instagram"></i>
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+                <div class="social-item">
+                    <i class="social-icon fa-brands fa-facebook-f"></i>
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+            </div>
+
+            <div class="footer-col footer-comment-col">
+                <h3 class="footer-title">TAMBAH KOMENTAR</h3>
+                <form class="comment-form">
+                    <input type="text" placeholder="Nama">
+                    <input type="email" placeholder="Email">
+                    <input type="text" placeholder="Komentar" style="height: 50px;">
+                    <button type="submit" class="submit-button">Kirim</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langkah Hijau - Dashboard Admin (Fixed Layout & Color)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variabel CSS */
+        :root {
+            --color-primary: #15CF74; 
+            --color-secondary: #6c757d; 
+            --color-text-dark: #212529;
+            --color-background-main: #f8f9fa; 
+            --color-sidebar: #ffffff;
+            --color-active-bg: #EFF5D2; /* Kuning Muda */
+            --color-border: #dee2e6;
+            --color-card-border: #ced4da;
+            --color-status-inactive: #adb5bd; 
+            --status-badge-width: 80px;
+        }
+
+        /* Reset dan Gaya Dasar */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            height: 100%; 
+        }
+        
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            overflow: visible; 
+        }
+
+        /* --- Sidebar Styling --- */
+        .sidebar {
+            width: 250px;
+            background-color: var(--color-sidebar);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0 40px; 
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+            border-right: 1px solid var(--color-border);
+            height: 100vh;
+            position: sticky; 
+            top: 0;
+        }
+
+        .logo-section {
+            padding: 0 20px 30px;
+            text-align: left; 
+        }
+
+        .logo-placeholder {
+            height: auto;
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+        }
+
+        .logo-image-wrapper {
+            width: 80px; 
+            height: 80px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0; 
+        }
+        .logo-image {
+            width: 100%;
+            height: auto;
+        }
+        
+        .nav-menu {
+            flex-grow: 1; 
+            padding: 10px 0;
+        }
+
+        /* Gaya Item Navigasi (Nav Menu) */
+        .nav-item, 
+        .footer-item { /* footer-item di buat mirip nav-item */
+            display: flex;
+            align-items: center;
+            padding: 3px 0; 
+            color: #495057;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            justify-content: flex-start; 
+        }
+
+        /* Wrapper Konten Navigasi (Mengontrol Background Aktif) */
+        .nav-content,
+        .footer-content { /* footer-content di buat mirip nav-content */
+            display: flex; 
+            width: 195px; /* Lebar tetap agar panjang seragam */
+            align-items: center;
+            padding: 6px 15px; 
+            border-radius: 5px;
+            font-size: 13px; 
+            margin-left: 20px; /* Jarak kiri dari batas sidebar */
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-content i,
+        .footer-content i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Gaya Hover dan Active (Menggunakan --color-active-bg) */
+        .nav-item:hover .nav-content,
+        .nav-item.active .nav-content,
+        /* PERBAIKAN KUNCI: Profil dan Keluar menggunakan gaya aktif/hover yang sama */
+        .footer-item:hover .footer-content,
+        .footer-item.active .footer-content { 
+            background-color: var(--color-active-bg); 
+            color: var(--color-text-dark);
+            font-weight: 600;
+        }
+
+        /* --- User Profile dan Logout Styling --- */
+        .user-footer-section {
+            padding: 10px 0; /* Padding vertikal saja */
+            margin-top: 100px; 
+        }
+
+        .profile-avatar {
+            width: 30px; 
+            height: 30px; 
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+            border: 1px solid var(--color-border);
+        }
+        
+        /* --- Konten Utama Styling --- (Tidak ada perubahan di sini) */
+        .main-content {
+            flex-grow: 1;
+            padding: 25px;
+            overflow-y: visible;
+            height: auto; 
+            background-color: var(--color-background-main);
+        }
+
+        /* Kartu Statistik */
+        .stats-cards {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap; 
+        }
+        .card {
+            flex: 1; 
+            max-width: none; 
+            display: flex;
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            padding: 15px 25px; 
+            background-color: var(--color-sidebar); 
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); 
+            border: 1px solid var(--color-card-border);
+        }
+        .card i {
+            font-size: 24px; 
+            color: #6c757d; 
+            margin-bottom: 5px; 
+            margin-right: 0; 
+            order: 0; 
+        }
+        .card-info {
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+        }
+        .card-title {
+            font-size: 13px; 
+            color: var(--color-secondary);
+        }
+        .card-value {
+            font-size: 20px; 
+            font-weight: 600; 
+            color: var(--color-text-dark);
+        }
+
+        /* Pencarian */
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--color-card-border);
+            border-radius: 8px;
+            padding: 5px 15px; 
+            margin-bottom: 30px;
+            background-color: var(--color-sidebar);
+            max-width: 100%;
+        }
+        .search-box i {
+            color: var(--color-secondary);
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            flex-grow: 1;
+            padding: 5px 0;
+            font-size: 14px;
+        }
+
+        /* Tabel Data Pengguna */
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--color-sidebar);
+        }
+        .user-table thead th {
+            text-align: left;
+            padding: 10px 0 10px 10px; 
+            font-size: 13px; 
+            font-weight: 500; 
+            color: var(--color-secondary);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .user-table th:nth-child(1) { width: 35%; } 
+        .user-table th:nth-child(2) { width: 45%; }
+        .user-table th:nth-child(3) { width: 20%; }
+        .user-table tbody tr {
+            border-bottom: 1px solid var(--color-border);
+        }
+        .user-table tbody td {
+            padding: 10px 0 10px 10px; 
+            font-size: 14px; 
+            color: var(--color-text-dark);
+        }
+        .name-col {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        .avatar {
+            width: 22px; 
+            height: 22px; 
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+            background-color: #f0f0f0; 
+            border: 1px solid #ced4da;
+        }
+
+        /* Kolom Status Badge */
+        .status-badge {
+            width: var(--status-badge-width); 
+            text-align: center; 
+            display: inline-block; 
+            padding: 3px 0; 
+            border-radius: 4px;
+            font-size: 12px; 
+            font-weight: bold;
+            color: white;
+        }
+        .status-badge.active {
+            background-color: var(--color-primary); 
+        }
+        .status-badge.inactive {
+            background-color: var(--color-status-inactive); 
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <div class="logo-image-wrapper">
+                        <img src="IMG/logoo.png" alt="Logo Langkah Hijau" class="logo-image">
+                    </div>
+                    </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#dashboardadmin.html" class="nav-item active">
+                    <div class="nav-content">
+                        <i class="fas fa-user-friends"></i>
+                        <span>Data Pengguna</span>
+                    </div>
+                </a>
+                <a href="tambahmedia.html#tambahmedia" class="nav-item">
+                    <div class="nav-content">
+                        <i class="fas fa-plus-square"></i>
+                        <span>Tambah Artikel</span>
+                    </div>
+                </a>
+                <a href="editmedia.html#editmedia" class="nav-item">
+                    <div class="nav-content">
+                        <i class="fas fa-list"></i>
+                        <span>Daftar Artikel</span>
+                    </div>
+                </a>
+                <a href="lihatpesanadmin.html" class="nav-item">
+                    <div class="nav-content">
+                        <i class="fas fa-envelope"></i>
+                        <span>Melihat Pesan</span>
+                    </div>
+                </a>
+            </nav>
+
+            <div class="user-footer-section">
+                <a href="profiladmin.html" class="footer-item profile-item">
+                    <div class="footer-content">
+                        <img src="IMG/muka.jpeg" alt="Foto Profil Gilang Ramadhan" class="profile-avatar">
+                        <span>Gilang Ramadhan</span>
+                    </div>
+                </a>
+
+                <a href="pjbll.html" class="footer-item logout-link">
+                    <div class="footer-content">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Keluar</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="stats-cards">
+                <div class="card">
+                    <i class="fas fa-user"></i>
+                    <div class="card-info">
+                        <span class="card-title">Total Pengguna Aktif</span>
+                        <span class="card-value">100</span>
+                    </div>
+                </div>
+                <div class="card">
+                    <i class="fas fa-user"></i>
+                    <div class="card-info">
+                        <span class="card-title">Total Pengguna Tidak Aktif</span>
+                        <span class="card-value">50</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="data-table-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari">
+                </div>
+
+                <div class="table-wrapper">
+                    <table class="user-table">
+                        <thead>
+                            <tr>
+                                <th>Nama Pengguna</th>
+                                <th>Email</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar P" class="avatar">
+                                    Putri Aisyah
+                                </td>
+                                <td>putriaisyah@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar A" class="avatar">
+                                    Ahmad Syarif
+                                </td>
+                                <td>ahmadysyarif@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge inactive">Tidak Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar C" class="avatar">
+                                    Citra Lestari
+                                </td>
+                                <td>citralestari@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar D" class="avatar">
+                                    Danu Pratama
+                                </td>
+                                <td>danupratama@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar F" class="avatar">
+                                    Fitriani Dewi
+                                </td>
+                                <td>fitriunidewi@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge inactive">Tidak Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar H" class="avatar">
+                                    Hadi Santoso
+                                </td>
+                                <td>hadisantoso@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar I" class="avatar">
+                                    Intan Permata
+                                </td>
+                                <td>intanpermata@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar J" class="avatar">
+                                    Joko Widodo
+                                </td>
+                                <td>jokowidodo@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar K" class="avatar">
+                                    Kartika Sari
+                                </td>
+                                <td>kartikasari@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge inactive">Tidak Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar L" class="avatar">
+                                    Luki Hermawan
+                                </td>
+                                <td>lukihermawan@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar M" class="avatar">
+                                    Maya Sari
+                                </td>
+                                <td>mayasari@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar N" class="avatar">
+                                    Nana Suryana
+                                </td>
+                                <td>nanasuryana@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge inactive">Tidak Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar O" class="avatar">
+                                    Oscar Pratama
+                                </td>
+                                <td>oscarpratama@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar P2" class="avatar">
+                                    Putra Nugraha
+                                </td>
+                                <td>putranugraha@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar Q" class="avatar">
+                                    Qori Andini
+                                </td>
+                                <td>qoriandini@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge inactive">Tidak Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar R" class="avatar">
+                                    Rina Sari
+                                </td>
+                                <td>rinasari@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                            <tr class="user-row">
+                                <td class="name-col">
+                                    <img src="IMG/muka.jpeg" alt="Avatar S" class="avatar">
+                                    Siti Aminah
+                                </td>
+                                <td>sitiaminah@email.com</td>
+                                <td class="status-col">
+                                    <span class="status-badge active">Aktif</span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.querySelector('span').textContent === 'Melihat Pesan') {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

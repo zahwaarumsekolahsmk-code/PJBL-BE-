@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tanaman Langka Nusantara - Langkaku</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* [0.0] Global Reset & Body Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #527B50;
+            line-height: 1.6;
+            background-color: #fff;
+            scroll-behavior: smooth;
+            font-size: 12px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Utility Colors - Nuansa olive/slate green */
+        .dark-green-bg { background-color: #527B50; color: #fff; }
+        .white-bg { background-color: #ffffff; color: #000000; }
+        .white-text { color: #fff !important; }
+        .soft-text { color: #ffffff; }
+        .dark-text { color: #000000; }
+
+        /* [1.0] Navbar/Header Styling (Diperbarui untuk Search Bar) */
+        .navbar {
+            display: flex;
+            justify-content: flex-start; 
+            align-items: center;
+            padding: 5px 80px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            font-size: 40px;
+            font-weight: 800;
+            color: #527B50;
+        }
+
+        .logo-hand {
+            width: 70px; 
+            height: 70px;
+            background-image: url("IMG/LOGO.JPG"); 
+            background-size: contain;
+            background-repeat: no-repeat;
+            margin-right: 8px; 
+        }
+
+        /* NEW: Search Button Styling */
+        .search-container {
+            position: relative;
+            margin-left: 20px; 
+            margin-right: 40px; 
+            display: flex;
+            align-items: center;
+        }
+
+        .search-icon {
+            font-size: 18px;
+            color: #333;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .search-input {
+            position: static;
+            transform: none; 
+            width: 200px;
+            height: 35px;
+            padding: 0 10px; 
+            border: 1px solid #ccc;
+            border-radius: 20px;
+            background-color: #fff;
+            font-size: 14px;
+            transition: width 0.3s ease;
+            opacity: 1;
+            pointer-events: auto;
+            margin-left: 10px; 
+        }
+        .cancel-search {
+            display: none !important; 
+        }
+        
+        /* PUSH MENU TO THE RIGHT (Desktop Base Styles) */
+        .navbar .menu-toggle {
+            margin-left: auto; 
+            display: flex; 
+            align-items: center;
+        }
+        /* Sembunyikan ikon hamburger di desktop */
+        .menu-toggle input, .menu-toggle span {
+            display: none; 
+        }
+
+        .nav-links-container {
+            display: flex; 
+            align-items: center; 
+        }
+
+        .nav-links-container a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 35px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links-container a:hover {
+            color: #527B50;
+        }
+
+        /* Admin Link */
+        .admin-link {
+            background-color: #527B50;
+            color: #fff !important;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+        .admin-link:hover {
+            background-color: #3e5f3e;
+            color: #fff !important;
+        }
+
+        /* Separator Line */
+        .separator-line {
+            border: 0;
+            height: 1px;
+            background-color: #ececec;
+        }
+
+        /* Section General Styles */
+        .section-detail, .section-tanaman-langka {
+            padding: 70px 80px;
+            min-height: 65vh;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        /* === NEW LAYOUT GRID/FLEX STYLES FOR DESCRIPTIONS === */
+        .detail-description-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            align-items: start;
+            margin-top: 20px;
+        }
+
+        /* Style untuk Konten Deskripsi yang Pindah ke Samping Gambar */
+        .description-text-block {
+            font-size: 15px;
+            line-height: 1.5;
+            text-align: left;
+        }
+        .dark-green-bg .description-text-block {
+            color: #ffffff;
+        }
+        
+        /* [2.0] Section 1: Tanaman Langka (Intro/Landing) - NO CHANGE */
+        .section-tanaman-langka {
+            justify-content: space-between;
+        }
+        .section-tanaman-langka .content-left {
+            flex: 1;
+            max-width: 48%; 
+        }
+        .section-tanaman-langka .content-right {
+            flex: 1;
+            max-width: 48%; 
+        }
+        .section-tanaman-langka h1 {
+            font-size: 55px;
+            font-weight: 800;
+            line-height: 0.95;
+            margin-bottom: 30px;
+        }
+        .section-tanaman-langka .tanaman-black {
+            color: #000;
+        }
+        .section-tanaman-langka .langka-green {
+            color: #527B50;
+        }
+        .section-tanaman-langka p {
+            font-size: 15px;
+            margin-bottom: 30px;
+            color: #000;
+        }
+        .main-image-tanaman-langka {
+            width: 80%; 
+            height: 500px;
+            background-color: #f0f0f0;
+            background-image: url("IMG/edelweis.JPEG"); 
+            background-position: center center;
+            background-size: cover;
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            margin-left: auto; 
+            margin-right: 0; 
+        }
+        .intro-images {
+            display: flex;
+            gap: 15px; 
+            margin-top: 25px; 
+        }
+        .circle-image-small {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 4px solid #f0f0f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-position: center center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        .circle-image-small:nth-child(1) {background-image: url("IMG/semar.png");}
+        .circle-image-small:nth-child(2) {background-image: url("IMG/hitam.png");}
+        .intro-caption {
+            font-size: 13px !important;
+            color: #6a6a6a;
+            margin-top: 15px;
+            margin-bottom: 0 !important;
+        }
+
+        /* [3.0] Section 2: Rafflesia Arnoldii (HIJAU TUA) */
+        #rafflesia {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        #rafflesia .detail-header-container {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        #rafflesia .detail-title {
+            font-size: 50px;
+            font-weight: 600;
+            line-height: 1;
+            max-width: 45%;
+            color: #fff;
+        }
+        #rafflesia .detail-intro-text {
+            font-size: 18px;
+            font-weight: 400;
+            max-width: 50%;
+            color: #ffffff;
+            padding-top: 5px;
+        }
+        #rafflesia .detail-content-container {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        #rafflesia .detail-image-left {
+            height: 320px;
+            width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        }
+        #rafflesia .detail-image-right {
+            height: 320px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        } 
+        #rafflesia .detail-image-left { background-image: url("IMG/raflesia1.jpeg"); }
+        #rafflesia .detail-image-right { background-image: url("IMG/raflesia2.jpeg"); }
+        
+        /* Styling untuk Tombol Pelajari Lebih Lanjut (Varian Kontras untuk background gelap) */
+        .learn-more-button.contrast {
+            background-color: #fff; 
+            color: #527B50 !important; 
+            border: 2px solid #fff;
+        }
+
+        .learn-more-button.contrast:hover {
+            background-color: transparent; 
+            color: #fff !important; 
+            border: 2px solid #fff;
+        }
+        
+        /* [4.0] Section 3: Anggrek Hitam (PUTIH) */
+        #anggrek-hitam {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        #anggrek-hitam .detail-header-container-center {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+        #anggrek-hitam .detail-intro-text-left {
+            max-width: 50%;
+            font-size: 18px;
+            padding-top: 5px;
+        }
+        #anggrek-hitam .detail-title-right {
+            font-size: 50px;
+            font-weight: 600;
+            line-height: 1;
+            max-width: 45%;
+            text-align: right;
+        }
+        #anggrek-hitam .detail-content-container-reverse {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        #anggrek-hitam .detail-image-left {
+            height: 320px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        }
+        #anggrek-hitam .detail-image-right {
+            height: 320px;
+            width: 450px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background-position: center center;
+            background-size: cover;
+        }
+        #anggrek-hitam .detail-image-left { background-image: url("IMG/hitams.jpeg"); }
+        #anggrek-hitam .detail-image-right { background-image: url("IMG/hiitam.WEBP"); }
+        
+        /* Styling untuk Tombol Pelajari Lebih Lanjut */
+        .learn-more-button {
+            display: inline-block; 
+            background-color: #527B50; 
+            color: #fff !important;
+            padding: 10px 20px;
+            border-radius: 15px; 
+            text-decoration: none; 
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 20px; 
+            border: 2px solid #527B50; 
+            transition: background-color 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+
+        .learn-more-button:hover {
+            background-color: #fff; 
+            color: #527B50 !important;
+            border: 2px solid #527B50;
+        }
+        
+        /* [13.0] Footer Styles */
+        #footer-section {
+            padding: 60px 80px; 
+            color: #fff; 
+        }
+
+        .footer-container {
+            display: flex; 
+            justify-content: space-between; 
+            gap: 40px; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            text-align: left; 
+        }
+
+        .footer-col {
+            flex: 1; 
+            max-width: none; 
+        }
+
+        .footer-about-col, 
+        .footer-contact-col, 
+        .footer-social-col {
+            flex-grow: 1;
+            flex-shrink: 1;
+            flex-basis: auto; 
+            max-width: 260px; 
+        }
+
+        .footer-comment-col {
+            flex-basis: 200px; 
+            max-width: 200px; 
+            flex-grow: 0; 
+            flex-shrink: 0;
+        }
+
+        .footer-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        .footer-text {
+            font-size: 14px;
+            font-weight: 200;
+            line-height: 1.8;
+            color: #fff; 
+            margin-bottom: 15px;
+            max-width: none;
+        }
+        .footer-contact-col .footer-text, 
+        .footer-social-col .footer-text {
+            color: #ffffff;
+            margin-bottom: 10px;
+        }
+
+        /* Kolom Sosial Media */
+        .social-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .social-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            color: #fff; 
+            font-size: 20px;
+        }
+
+        /* Form Komentar Styling */
+        .comment-form input[type="text"],
+        .comment-form input[type="email"],
+        .comment-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: none;
+            border-radius: 8px;
+            background-color: #DCE5D8;
+            color: #333;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+        .comment-form input[type="text"]:focus, .comment-form input[type="email"]:focus, .comment-form textarea:focus { 
+            outline: 2px solid #DCE5D8; 
+        }
+        .comment-form .submit-button {
+            width: 100%;
+            background-color: #f7f7f7;
+            color: #527B50;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        /* --- Tambahan Styling untuk Hamburger Menu --- */
+        /* [5.0] Hamburger Menu Styles (Hanya terlihat di Mobile/Tablet) */
+        /* Default: Hamburger Icon elements are hidden on desktop (lihat di atas) */
+        .menu-toggle {
+            position: relative;
+            cursor: pointer;
+            z-index: 1001; 
+        }
+        .menu-toggle input {
+            position: absolute;
+            width: 40px;
+            height: 30px;
+            left: -5px;
+            top: -5px;
+            opacity: 0;
+            cursor: pointer;
+            z-index: 2;
+        }
+        .menu-toggle span {
+            display: block;
+            width: 30px;
+            height: 4px;
+            background-color: transparent;
+            color: #000;
+            border-radius: 3px;
+            transition: all 0.5s;
+        }
+        /* Transformasi Hamburger (Garis) */
+        .menu-toggle input:checked ~ span:nth-child(2) {
+            background-color: #fff; 
+            transform: rotate(45deg) translate(-2px, -1px);
+        }
+        .menu-toggle input:checked ~ span:nth-child(3) {
+            opacity: 0;
+            transform: scale(0);
+        }
+        .menu-toggle input:checked ~ span:nth-child(4) {
+            background-color: #fff; 
+            transform: rotate(-45deg) translate(-1px, 0);
+        }
+
+
+        /* [12.0] Responsiveness Sederhana untuk Mobile/Tablet */
+        @media (max-width: 768px) {
+            /* --- Penyesuaian Navbar & Hamburger --- */
+            .navbar { padding: 10px 20px; justify-content: space-between; } 
+            
+            /* Sembunyikan Search Bar di Mobile */
+            .search-container { display: none; }
+
+            /* Tampilkan Hamburger Icon Wrapper */
+            .menu-toggle { 
+                display: flex; 
+                flex-direction: column;
+                height: 30px;
+                justify-content: space-between;
+                margin-left: auto; 
+                width: 30px;
+            }
+            /* Tampilkan ikon hamburger (spans dan input) */
+            .menu-toggle input, .menu-toggle span { display: block; }
+
+            /* Sembunyikan dan Posisikan Menu Navigasi (Full-screen overlay) */
+            .nav-links-container {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%; 
+                height: auto; 
+                min-height: 50vh;
+                background-color: #527B50;
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: center; 
+                padding: 100px 0 30px 0;
+                transform: translateY(-100%); 
+                transition: transform 0.5s ease-in-out;
+                z-index: 999;
+                gap: 10px;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+                display: flex; 
+            }
+            /* Tampilkan Menu saat Hamburger di-klik */
+            .menu-toggle input:checked ~ .nav-links-container {
+                transform: translateY(0);
+            }
+            .nav-links-container a {
+                color: #fff; 
+                font-size: 18px;
+                margin: 10px 0; 
+                padding: 10px 0;
+            }
+            .nav-links-container a.admin-link {
+                background-color: #fff;
+                color: #527B50 !important;
+                padding: 10px 20px;
+                border-radius: 25px;
+                margin-top: 20px;
+                margin-bottom: 0;
+            }
+
+            /* --- Penyesuaian Konten/Layout --- */
+            body { font-size: 14px; }
+            .logo-container { font-size: 30px; }
+            .logo-hand { width: 50px; height: 50px; }
+            .section-tanaman-langka { flex-direction: column; padding: 40px 20px; text-align: center; }
+            .section-tanaman-langka .content-left, .section-tanaman-langka .content-right { max-width: 100%; }
+            .section-tanaman-langka h1 { font-size: 50px; }
+            .section-tanaman-langka p { font-size: 15px; }
+            .main-image-tanaman-langka { width: 100%; height: 300px; margin-left: 0; }
+            .intro-images { justify-content: center; }
+            .section-detail { padding: 40px 20px; }
+            .detail-description-grid { grid-template-columns: 1fr; gap: 20px; }
+            .detail-header-container, .detail-header-container-center { flex-direction: column; text-align: center; gap: 10px; }
+            .detail-title, .detail-title-right { max-width: 100%; font-size: 40px; }
+            .detail-intro-text, .detail-intro-text-left { max-width: 100%; }
+            #rafflesia .detail-content-container, #anggrek-hitam .detail-content-container-reverse { grid-template-columns: 1fr; }
+            #rafflesia .detail-image-left, #rafflesia .detail-image-right, #anggrek-hitam .detail-image-left, #anggrek-hitam .detail-image-right { width: 100%; height: 250px; }
+            .footer-container { flex-direction: column; gap: 30px; }
+            .footer-comment-col { order: -1; max-width: 100%; flex-basis: auto; }
+        }
+
+        @media (max-width: 480px) {
+            .navbar { padding: 10px 15px; }
+            .logo-container { font-size: 30px; }
+            .logo-hand { width: 50px; height: 50px; }
+            .admin-link { padding: 6px 12px; font-size: 11px; }
+            .section-tanaman-langka h1 { font-size: 30px; }
+            .section-tanaman-langka p { font-size: 13px; }
+            .main-image-tanaman-langka { height: 250px; }
+            .circle-image-small { width: 80px; height: 80px; }
+            .detail-content-container { 
+                grid-template-columns: 1fr;
+            }
+            .detail-title, .detail-title-right { font-size: 30px; }
+            .description-text-block { font-size: 14px; }
+            #rafflesia .detail-image-left, #rafflesia .detail-image-right, #anggrek-hitam .detail-image-left, #anggrek-hitam .detail-image-right { height: 180px; }
+            .footer { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="navbar">
+        <div class="logo-container">
+            <div class="logo-hand"></div>
+            <div class="logo-text"></div>
+        </div>
+
+        <div class="search-container">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-input" placeholder="Cari tanaman...">
+        </div>
+        <div class="menu-toggle">
+            <input type="checkbox"/>
+            <span></span>
+            <span></span>
+            <span></span>
+            <nav class="nav-links-container">
+                <a href="pjbll.html#beranda">Beranda</a>
+                <a href="daftaruser.html">Jenis</a>
+                <a href="#hubungi-kami">Hubungi kami</a>
+                <a href="daftaruser.html" class="admin-link">Daftar/Masuk</a>
+            </nav>
+        </div>
+    </header>
+
+    <section id="beranda" class="section-tanaman-langka white-bg">
+        <div class="content-left">
+            <h1>
+                <span class="tanaman-black">Tanaman</span> <br>
+                <span class="langka-green">Langka</span>
+            </h1>
+            <p class="dark-text">Tanaman langka adalah tumbuhan yang populasinya sangat kecil dan persebarannya terbatas, biasanya karena habitatnya yang spesifik atau ancaman seperti perusakan lingkungan. Oleh sebab itu, tanaman jenis ini dilindungi untuk mencegah kepunahan.</p>
+            <div class="intro-images">
+                <div class="circle-image-small"></div>
+                <div class="circle-image-small"></div>
+            </div>
+            <p class="intro-caption">Berikut adalah beberapa contoh <br>tanaman langka yang ada di nusantara</p>
+        </div>
+        <div class="content-right">
+            <div class="main-image-tanaman-langka"></div>
+        </div>
+    </section>
+
+    <hr class="separator-line">
+
+    <section id="rafflesia" class="section-detail dark-green-bg">
+        <div class="detail-header-container">
+            <h2 class="detail-title white-text">Rafflesia Arnoldii</h2>
+            <p class="detail-intro-text soft-text">Rafflesia Arnoldi adalah bunga parasit raksasa yang merupakan bunga tunggal terbesar di dunia.</p>
+        </div>
+        <div class="detail-description-grid">
+            <div class="detail-content-container">
+                <div class="detail-image-left"></div>
+                <div class="detail-image-right"></div>
+            </div>
+            <div class="description-text-block">
+                <p>Bunga ini menjadi indikator penting bagi kesehatan ekosistem dan daya tarik utama untuk ekowisata. Ciri khasnya adalah tidak memiliki akar atau daun dan mengeluarkan bau busuk. Tumbuhan ini merupakan flora endemik Sumatra. </p>
+                <a href="daftaruser.html" class="learn-more-button contrast">Baca Selengkapnya</a>
+            </div>
+        </div>
+    </section>
+
+    <hr class="separator-line">
+
+    <section id="anggrek-hitam" class="section-detail white-bg">
+        <div class="detail-header-container-center">
+            <p class="detail-intro-text-left dark-text">Anggrek Hitam adalah flora yang unik karena bibir bunganya berwarna hitam pekat.</p>            
+            <h2 class="detail-title-right dark-text">Anggrek Hitam</h2>
+        </div>
+        <div class="detail-description-grid">
+            <div class="description-text-block dark-text">
+                <p>Anggrek ini memiliki nilai konservasi yang sangat tinggi dan berfungsi sebagai indikator penting bagi kelestarian hutan. Ciri utamanya adalah bibir bunga yang berwarna hitam pekat. Sebagai tumbuhan endemik, Anggrek Hitam hanya bisa ditemukan di Pulau Kalimantan. </p>                
+                <a href="daftaruser.html" class="learn-more-button">Baca Selengkapnya</a>
+            </div>
+            <div class="detail-content-container-reverse">
+                <div class="detail-image-left"></div>
+                <div class="detail-image-right"></div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer-section" class="dark-green-bg">
+        <div class="footer-container">
+            <div class="footer-col footer-about-col">
+                <h3 class="footer-title">TENTANG KAMI</h3>
+                <p class="footer-text">Kami adalah tim yang peduli pada kekayaan flora Indonesia. Melalui web ini, kami berupaya menjadi sumber informasi tepercaya tentang tanaman langka untuk meningkatkan kesadaran dan menginspirasi tindakan konservasi.</p>            </div>
+
+            <div class="footer-col footer-contact-col" id="hubungi-kami">
+                <h3 class="footer-title">HUBUNGI KAMI</h3>
+                <p class="footer-text contact-detail">langkahhijau@gmail.com</p>
+                <p class="footer-text contact-detail">Jl. Tanimbar No.22, Kasin, Kec. Klojen, <br>Kota Malang, Jawa Timur 65117</p>
+                <p class="footer-text contact-detail">+62 813-3565-5566</p>
+                <p class="footer-text contact-detail">+62 877-8861-9414</p>
+            </div>
+
+            <div class="footer-col footer-social-col">
+                <h3 class="footer-title">IKUTI KAMI</h3>
+                
+                <div class="social-item">
+                    <i class="social-icon fa-brands fa-x-twitter"></i> 
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+                <div class="social-item">
+                    <i class="social-icon fa-brands fa-instagram"></i>
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+                <div class="social-item">
+                    <i class="social-icon fa-brands fa-facebook-f"></i>
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+
+    <script>
+        // Fungsi untuk menampilkan artikel saat card diklik
+        function showArtikel(tanamanId) {
+            // Sembunyikan semua artikel terlebih dahulu
+            const allArticles = document.querySelectorAll('.artikel-container');
+            allArticles.forEach(article => {
+                article.classList.remove('show');
+            });
+            // Tampilkan artikel yang dipilih
+            const selectedArticle = document.getElementById('artikel-' + tanamanId);
+            if (selectedArticle) {
+                selectedArticle.classList.add('show');
+                // Scroll ke artikel
+                selectedArticle.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        // Fungsi untuk menutup artikel
+        function closeArtikel(tanamanId) {
+            const article = document.getElementById('artikel-' + tanamanId);
+            if (article) {
+                article.classList.remove('show');
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Logika untuk menu hamburger
+            const menuToggleInput = document.querySelector('.menu-toggle input');
+            const navLinks = document.querySelectorAll('.nav-links-container a');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (menuToggleInput && menuToggleInput.checked) {
+                        // Tutup menu hamburger setelah link diklik
+                        menuToggleInput.checked = false;
+                    }
+                });
+            });
+
+            // NEW: Fungsionalitas Pencarian
+            const searchInput = document.querySelector('.search-input');
+
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    // PENGALIHAN KHUSUS: Untuk non-user, arahkan ke halaman login/daftar
+                    window.location.href = 'daftaruser.html';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

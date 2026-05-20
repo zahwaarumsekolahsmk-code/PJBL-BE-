@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langkah Hijau - Profil Pengguna</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variabel CSS */
+        :root {
+            --color-primary: #15CF74; /* Hijau Utama */
+            --color-text-dark: #212529;
+            --color-background-main: #f8f9fa; 
+            --color-sidebar: #ffffff; /* Latar belakang card */
+            --color-border: #dee2e6;
+            --color-card-border: #ced4da;
+            --color-input-bg: #f8f9fa; 
+            --main-padding: 30px; 
+            --profile-card-padding: 40px; 
+            --max-card-width: 500px; /* Lebar Dikecilkan! */
+        }
+
+        /* Reset dan Gaya Dasar */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--color-background-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center; /* Memusatkan horizontal */
+            align-items: center; /* Memusatkan vertikal */
+            padding: var(--main-padding);
+        }
+        
+        /* CONTAINER KONTEN UTAMA - Wrapper untuk membatasi lebar */
+        .main-content-wrapper {
+            width: 100%;
+            max-width: var(--max-card-width);
+            position: relative; 
+        }
+        
+        /* Header Profil */
+        .profile-header-container {
+            margin-bottom: 20px; 
+            padding: 0 5px; 
+        }
+        
+        .profile-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .profile-avatar-top {
+            width: 60px; 
+            height: 60px; 
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid var(--color-border);
+        }
+
+        .profile-info h1 {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin: 0;
+        }
+
+        /* Container untuk Tombol Aksi */
+        .action-buttons {
+            display: flex;
+            gap: 10px; /* Jarak antar tombol */
+            align-items: center;
+        }
+
+        /* Tombol Batalkan */
+        .cancel-button {
+            color: var(--color-text-dark);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 10px;
+            background-color: transparent;
+            border: none;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .cancel-button:hover {
+            color: #555;
+            text-decoration: underline;
+        }
+
+        /* Tombol Edit Profil */
+        .edit-profile-button {
+            background-color: #000;
+            color: #fff;
+            padding: 8px 18px; 
+            border: none;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            font-size: 14px;
+        }
+        .edit-profile-button:hover {
+            background-color: #555;
+        }
+
+        /* Card Form (Diubah menjadi Satu Kolom) */
+        .profile-card {
+            background-color: var(--color-sidebar);
+            padding: var(--profile-card-padding);
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05); 
+            border: 1px solid #e0e0e0; 
+            display: block; /* Dibuat block, bukan flex */
+            width: 100%; /* Mengisi lebar main-content-wrapper */
+        }
+
+        .form-section {
+            width: 100%; /* Mengisi penuh container card */
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        /* Input Field mode Readonly */
+        .input-group label { 
+            font-size: 15px; 
+            font-weight: 600; 
+            color: var(--color-text-dark); 
+            margin-bottom: 5px; 
+            display: block;
+        }
+
+        .input-field-wrapper {
+            position: relative;
+        }
+
+        .input-field-wrapper input {
+            width: 100%; 
+            padding: 10px 15px; 
+            border: 1px solid var(--color-card-border); 
+            border-radius: 4px; 
+            background-color: var(--color-input-bg); 
+            font-size: 14px; 
+            line-height: 1.4;
+            height: 40px;
+            color: #333; 
+            cursor: default; 
+        }
+        
+        .input-field-wrapper .input-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%; 
+            transform: translateY(-50%); 
+            color: #555; 
+            font-size: 14px;
+        }
+        
+    </style>
+</head>
+<body>
+    
+    <div class="main-content-wrapper">
+        
+        <div class="profile-header-container">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <img src="IMG/muka.jpeg" alt="Avatar Budi" class="profile-avatar-top">
+                    <h1>Profil Pengguna</h1>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="cancel-button" class="cancel-button">Keluar</button>
+                    <button id="edit-button" class="edit-profile-button">Edit Profil</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            
+            <div class="form-section">
+                
+                <div class="input-group">
+                    <label for="nama">Nama</label>
+                    <div class="input-field-wrapper">
+                        <input type="text" id="nama" name="nama" value="Budi Santoso" readonly>
+                        </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email</label>
+                    <div class="input-field-wrapper">
+                        <input type="email" id="email" name="email" value="budi.santoso@email.com" readonly>
+                        </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="sandi">Kata Sandi</label>
+                    <div class="input-field-wrapper">
+                        <input type="password" id="sandi" name="sandi" value="passwordrahasia" readonly>
+                    </div>
+                </div>
+                
+            </div>
+            </div>
+    </div>
+
+    <script>
+        // Logika Edit Profil mengarah ke editprofiluser.html
+        document.getElementById('edit-button').addEventListener('click', function() {
+            window.location.href = 'editppuser.html'; 
+        });
+
+        // Logika Batalkan mengarah ke halaman utama (asumsi: halaman utama pengguna)
+        document.getElementById('cancel-button').addEventListener('click', function() {
+            window.location.href = 'pjblluser.html'; // Ganti dengan halaman yang sesuai jika berbeda
+        });
+    </script>
+</body>
+</html>

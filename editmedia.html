@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langkah Hijau - Daftar Artikel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variabel CSS */
+        :root {
+            --color-primary: #15CF74; 
+            --color-secondary: #6c757d; 
+            --color-text-dark: #212529;
+            --color-background-main: #f8f9fa; 
+            --color-sidebar: #ffffff;
+            --color-active-menu-bg: #EFF5D2; /* Kuning Muda (Background Hover/Active) */
+            --color-border: #dee2e6;
+            --color-card-border: #ced4da;
+            --color-status-inactive: #adb5bd; 
+            --color-input-bg: #f8f8f8; 
+            --image-height: 200px; 
+            --image-gap: 20px;
+            --main-padding: 25px; 
+        }
+
+        /* Reset dan Gaya Dasar */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            height: 100%; 
+            overflow-x: hidden; 
+        }
+        
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* --- Sidebar Styling --- */
+        .sidebar {
+            width: 250px;
+            background-color: var(--color-sidebar);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0 40px; 
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+            border-right: 1px solid var(--color-border);
+            height: 100vh;
+            position: sticky; 
+            top: 0;
+            flex-shrink: 0;
+        }
+        
+        .logo-section { padding: 0 20px 30px; text-align: left; }
+        .logo-placeholder { height: auto; display: flex; align-items: center; justify-content: center; }
+        .logo-image-wrapper { width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; margin-right: 0; }
+        .logo-image { width: 100%; height: auto; }
+        .nav-menu { flex-grow: 1; padding: 10px 0; }
+        
+        /* Gaya Item Navigasi dan Footer (Dasar) */
+        .nav-item, 
+        .footer-item { 
+            display: flex; 
+            align-items: center; 
+            padding: 3px 0; 
+            color: #495057; 
+            text-decoration: none; 
+            font-weight: 500; 
+            justify-content: flex-start;
+        }
+        
+        /* Konten Navigasi dan Footer (Area Background) */
+        .nav-content, 
+        .footer-content { 
+            display: flex; 
+            width: 195px; 
+            align-items: center; 
+            padding: 6px 15px; 
+            border-radius: 5px; 
+            font-size: 13px; 
+            margin-left: 20px; 
+            transition: background-color 0.2s, color 0.2s;
+            /* Pastikan default background transparan */
+            background-color: transparent; 
+            color: #495057;
+            font-weight: 500;
+        }
+        
+        /* Gaya Saat Aktif (Menu Navigasi yang Sedang Dibuka) */
+        .nav-item.active .nav-content { 
+            background-color: var(--color-active-menu-bg); 
+            color: var(--color-text-dark); 
+            font-weight: 600; 
+        }
+
+        /* Gaya Saat Kursor Diarahkan (Hover), Diklik (Active), atau Difokuskan (Focus) */
+        .nav-item:hover .nav-content,
+        .nav-item:active .nav-content,
+        .nav-item:focus .nav-content,
+        .footer-item:hover .footer-content, /* PERBAIKAN KRUSIAL DI SINI */
+        .footer-item:active .footer-content,
+        .footer-item:focus .footer-content { 
+            background-color: var(--color-active-menu-bg); 
+            color: var(--color-text-dark); 
+            font-weight: 600; 
+        }
+
+        .nav-content i, .footer-content i { margin-right: 10px; width: 20px; text-align: center; }
+        
+        /* --- Footer Styling --- */
+        .user-footer-section { 
+            padding: 10px 0; 
+            margin-top: 100px; 
+        }
+
+        .profile-avatar { 
+            width: 30px; 
+            height: 30px; 
+            border-radius: 50%; 
+            margin-right: 10px; 
+            object-fit: cover; 
+            border: 1px solid var(--color-border); 
+            flex-shrink: 0; 
+        }
+        
+        /* --- Konten Utama Styling (Tidak Berubah) --- */
+        .main-content {
+            flex-grow: 1;
+            padding: var(--main-padding) var(--main-padding) 0 var(--main-padding);
+            background-color: var(--color-background-main);
+        }
+
+        /* Header Pesan */
+        .messages-header {
+            margin-bottom: 30px;
+        }
+        .messages-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: 10px;
+        }
+        .messages-header p {
+            font-size: 14px;
+            color: var(--color-secondary);
+        }
+
+        /* Pencarian */
+        .search-box {
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--color-card-border);
+            border-radius: 8px;
+            padding: 5px 15px;
+            margin-bottom: 30px;
+            background-color: var(--color-sidebar);
+            max-width: 100%;
+        }
+        .search-box i {
+            color: var(--color-secondary);
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        .search-box input {
+            border: none;
+            outline: none;
+            flex-grow: 1;
+            padding: 5px 0;
+            font-size: 14px;
+        }
+
+        /* Tabel Pesan */
+        .messages-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--color-sidebar);
+        }
+        .messages-table thead th {
+            text-align: left;
+            padding: 10px 0 10px 10px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-secondary);
+            border-bottom: 1px solid var(--color-border);
+        }
+        .messages-table th:nth-child(1) { width: 20%; } /* Judul Artikel */
+        .messages-table th:nth-child(2) { width: 30%; } /* Deskripsi */
+        .messages-table th:nth-child(3) { width: 15%; } /* Tanggal */
+        .messages-table th:nth-child(4) { width: 20%; } /* Penulis */
+        .messages-table th:nth-child(5) { width: 15%; } /* Aksi */
+        .messages-table tbody tr {
+            border-bottom: 1px solid var(--color-border);
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .messages-table tbody tr:hover {
+            background-color: #f8f9fa;
+        }
+        .messages-table tbody td {
+            padding: 10px 0 10px 10px;
+            font-size: 14px;
+            color: var(--color-text-dark);
+        }
+        .sender-col {
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+        .avatar {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+            background-color: #f0f0f0;
+            border: 1px solid #ced4da;
+        }
+
+        .edit-btn, .delete-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 5px;
+            transition: color 0.2s;
+        }
+        .edit-btn {
+            color: #007bff;
+        }
+        .edit-btn:hover {
+            color: #0056b3;
+        }
+        .delete-btn {
+            color: #dc3545;
+        }
+        .delete-btn:hover {
+            color: #c82333;
+        }
+        
+        .pagination {
+            display: flex; justify-content: center; align-items: center; gap: 5px; margin-top: 30px; 
+            margin-bottom: var(--main-padding);
+        }
+        .page-link {
+            display: inline-flex; align-items: center; justify-content: center; width: 28px; 
+            height: 28px; text-decoration: none; color: var(--color-text-dark);
+            background-color: var(--color-sidebar); border: 1px solid var(--color-border);
+            border-radius: 4px; font-size: 13px;
+        }
+        .page-link.active-page { background-color: #EFF5D2; color: #000; border-color: #EFF5D2; }
+        .page-link.disabled { color: var(--color-secondary); cursor: not-allowed; background-color: transparent; border-color: transparent; }
+
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <div class="logo-image-wrapper">
+                        <img src="IMG/logoo.png" alt="Logo Langkah Hijau" class="logo-image">
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="dashboardadmin.html" class="nav-item">
+                    <div class="nav-content"> <i class="fas fa-user-friends"></i> <span>Data Pengguna</span> </div>
+                </a>
+                <a href="tambahmedia.html" class="nav-item">
+                    <div class="nav-content"> <i class="fas fa-plus-square"></i> <span>Tambah Artikel</span> </div>
+                </a>
+                <a href="editmedia.html" class="nav-item active">
+                    <div class="nav-content"> <i class="fas fa-list"></i> <span>Daftar Artikel</span> </div>
+                </a>
+                <a href="lihatpesanadmin.html" class="nav-item">
+                    <div class="nav-content"> <i class="fas fa-envelope"></i> <span>Melihat Pesan</span> </div>
+                </a>
+            </nav>
+
+            <div class="user-footer-section">
+                
+                <a href="profiladmin.html" class="footer-item profile-item">
+                    <div class="footer-content">
+                        <img src="IMG/muka.jpeg" alt="Foto Profil Gilang Ramadhan" class="profile-avatar">
+                        <span>Gilang Ramadhan</span>
+                    </div>
+                </a>
+
+                <a href="pjbll.html" class="footer-item logout-item">
+                    <div class="footer-content">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Keluar</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section class="messages-header">
+                <h1>Daftar Artikel</h1>
+                <p>Kelola dan lihat artikel yang tersedia.</p>
+            </section>
+
+            <section class="data-table-section">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Cari artikel">
+                </div>
+
+                <table class="messages-table">
+                    <thead>
+                        <tr>
+                            <th>Judul Artikel</th>
+                            <th>Deskripsi</th>
+                            <th>Tanggal</th>
+                            <th>Penulis</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="message-row">
+                            <td class="sender-col">
+                                <img src="IMG/raflesia1.jpeg" alt="Avatar R" class="avatar">
+                                Rafflesia Arnoldi
+                            </td>
+                            <td>Bunga parasit raksasa yang merupakan bunga nasional Indonesia.</td>
+                            <td>2025-10-01</td>
+                            <td>Gilang Ramadhan</td>
+                            <td class="status-col">
+                                <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="message-row">
+                            <td class="sender-col">
+                                <img src="IMG/harimau.jpeg" alt="Avatar A" class="avatar">
+                                Anggrek Harimau
+                            </td>
+                            <td>Bunga endemik Kalimantan yang memiliki bau yang kuat.</td>
+                            <td>2025-09-28</td>
+                            <td>Gilang Ramadhan</td>
+                            <td class="status-col">
+                                <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="message-row">
+                            <td class="sender-col">
+                                <img src="IMG/edelweis.jpeg" alt="Avatar E" class="avatar">
+                                Edelweis
+                            </td>
+                            <td>Bunga abadi yang tumbuh di pegunungan tinggi.</td>
+                            <td>2025-09-25</td>
+                            <td>Gilang Ramadhan</td>
+                            <td class="status-col">
+                                <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="message-row">
+                            <td class="sender-col">
+                                <img src="IMG/semar.png" alt="Avatar K" class="avatar">
+                                Kantong Semar
+                            </td>
+                            <td>Tumbuhan karnivora yang menangkap serangga.</td>
+                            <td>2025-09-20</td>
+                            <td>Gilang Ramadhan</td>
+                            <td class="status-col">
+                                <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr class="message-row">
+                            <td class="sender-col">
+                                <img src="IMG/cendana.jpeg" alt="Avatar J" class="avatar">
+                                Cendana
+                            </td>
+                            <td>Pohon penghasil kayu cendana.</td>
+                            <td>2025-09-18</td>
+                            <td>Gilang Ramadhan</td>
+                            <td class="status-col">
+                                <button class="edit-btn"><i class="fas fa-edit"></i></button>
+                                <button class="delete-btn"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+
+            </section>
+        </main>
+    </div>
+
+    <script>
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.querySelector('span').textContent === 'Melihat Pesan') {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+
+        document.querySelectorAll('.edit-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                window.location.href = 'editmediadetail.html';
+            });
+        });
+    </script>
+</body>
+</html>

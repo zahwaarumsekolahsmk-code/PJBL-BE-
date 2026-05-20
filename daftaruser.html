@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langkah Hijau - Daftar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variabel CSS Dasar */
+        :root {
+            --color-primary: #527B50; /* Hijau Utama */
+            --color-text-dark: #212529;
+            --color-background-main: #f8f9fa; 
+            --color-card-bg: #ffffff;
+            --color-border: #dee2e6;
+            --color-input-bg: #f8f8f8; 
+            --form-width: 380px;
+        }
+
+        /* Reset dan Gaya Dasar */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--color-background-main);
+        }
+
+        /* Wrapper untuk memposisikan tombol ikon relatif terhadap card */
+        .auth-wrapper {
+            position: relative; 
+            width: var(--form-width);
+            margin-bottom: 20px;
+        }
+
+        /* Container Login/Daftar (Card) */
+        .auth-container {
+            width: 100%;
+            background-color: var(--color-card-bg);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--color-border);
+            text-align: center;
+        }
+        
+        /* Judul */
+        .auth-container h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: 30px; 
+        }
+
+        /* Gaya Form Input (Sama seperti sebelumnya) */
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; font-size: 14px; font-weight: 500; color: var(--color-text-dark); margin-bottom: 5px; }
+        .input-wrapper { position: relative; }
+        .input-wrapper input {
+            width: 100%; padding: 10px 15px; padding-left: 40px; 
+            border: 1px solid var(--color-border); border-radius: 6px;
+            background-color: var(--color-input-bg); font-size: 15px;
+            height: 45px; transition: border-color 0.2s;
+        }
+        .input-wrapper input:focus { border-color: var(--color-primary); outline: none; }
+        .input-wrapper i {
+            position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: #999;
+        }
+
+        /* Gaya Tombol (Sama seperti sebelumnya) */
+        .btn-primary {
+            width: 100%; padding: 12px; background-color: var(--color-primary);
+            color: white; border: none; border-radius: 6px;
+            font-size: 16px; font-weight: 600; cursor: pointer;
+            transition: background-color 0.2s; margin-top: 10px;
+        }
+        .btn-primary:hover { background-color: #72ab6f; }
+        
+        /* Link Tambahan (Sama seperti sebelumnya) */
+        .extra-links { margin-top: 25px; font-size: 14px; color: #6c757d; }
+        .extra-links a { color: var(--color-primary); text-decoration: none; font-weight: 500; }
+        .extra-links a:hover { text-decoration: underline; }
+
+        /* --- Tombol Kembali Ikon (Di Kiri Bawah Card) --- */
+        .back-icon-btn {
+            position: absolute; 
+            bottom: 0;
+            left: -60px; 
+            
+            /* Styling Ikon */
+            width: 40px; 
+            height: 40px; 
+            border-radius: 50%; 
+            background-color: var(--color-card-bg); 
+            border: 1px solid var(--color-border);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            color: #6c757d; 
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        
+        .back-icon-btn:hover {
+            background-color: #f8f9fa;
+            color: var(--color-primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        
+        <a href="pjbll.html" class="back-icon-btn">
+            <i class="fas fa-arrow-left"></i> 
+        </a>
+
+        <div class="auth-container">
+            
+            <h2>Daftar Akun Baru</h2>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="name" name="name" placeholder="Masukkan Nama Lengkap Anda" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="email" name="email" placeholder="Masukkan Email Anda" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Kata Sandi</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="password" name="password" placeholder="Buat Kata Sandi" required>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn-primary">Daftar</button>
+            </form>
+            
+            <div class="extra-links">
+                Sudah punya akun? 
+                <a href="loginuser&admin.html">Masuk di sini</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mendapatkan elemen form berdasarkan ID
+        const registerForm = document.getElementById('registerForm');
+        
+        // Menambahkan 'event listener' untuk menangkap saat formulir dikirim (saat tombol Daftar ditekan)
+        registerForm.addEventListener('submit', function(event) {
+            // 1. Mencegah pengiriman form yang akan menyebabkan reload halaman
+            event.preventDefault();
+            
+            // Di sini Anda bisa menambahkan logika simulasi pendaftaran berhasil (misalnya notifikasi)
+            // alert('Pendaftaran berhasil! Silakan masuk menggunakan akun Anda.'); 
+            
+            // 2. Mengarahkan pengguna ke halaman login
+            // Nama file halaman login sudah ada di tautan ekstra: 'loginuser&admin.html'
+            const loginPage = 'pjblluser.html'; 
+            
+            window.location.href = loginPage;
+            
+            // CATATAN: Dalam aplikasi nyata, data akan dikirim ke server untuk disimpan 
+            // sebelum pengalihan halaman ini.
+        });
+    </script>
+</body>
+</html>

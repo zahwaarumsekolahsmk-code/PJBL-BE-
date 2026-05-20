@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rafflesia Arnoldii - Langkaku</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* [0.0] Global Reset & Body Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #527B50;
+            line-height: 1.6;
+            background-color: #fff;
+            scroll-behavior: smooth;
+            font-size: 12px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        /* Utility Colors - Nuansa olive/slate green */
+        .dark-green-bg { background-color: #527B50; color: #fff; }
+        .white-bg { background-color: #ffffff; color: #000000; }
+        .white-text { color: #fff !important; }
+        .soft-text { color: #ffffff; }
+        .dark-text { color: #000000; }
+
+        /* [1.0] Navbar/Header Styling (Tidak Berubah) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 5px 80px;
+            background-color: #fff;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar nav {
+            display: flex;
+            align-items: center; 
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            font-size: 40px;
+            font-weight: 800;
+            color: #527B50;
+        }
+
+        .logo-hand {
+            width: 70px;
+            height: 70px;
+            background-image: url("IMG/LOGO.JPG");
+            background-size: contain;
+            background-repeat: no-repeat;
+            margin-right: 8px;
+        }
+
+        .navbar nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 35px; 
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .navbar nav a:hover {
+            color: #527B50;
+        }
+
+        .user-avatar-link {
+            margin-left: 35px;
+            padding: 0; 
+            border-radius: 50%;
+            height: 35px; 
+            width: 35px; 
+            display: inline-flex; 
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        
+        .user-avatar-link:hover {
+            border-color: #527B50; 
+            background-color: transparent; 
+        }
+        
+        .user-avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; 
+            border-radius: 50%;
+            background-color: #f0f0f0; 
+        }
+
+        /* Separator Line */
+        .separator-line {
+            border: 0;
+            height: 1px;
+            background-color: #ececec;
+        }
+
+        /* [5.0] Article Page Layout */
+        .article-page {
+            padding: 80px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* KUNCI PERBAIKAN: Mengaktifkan Positioning */
+        .article-header {
+            position: relative; 
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        /* Gaya Tombol Kembali */
+        .back-link {
+            position: absolute;
+            left: 0; /* Posisikan di kiri */
+            top: 10px; /* Sejajar dengan judul besar */
+            text-decoration: none;
+            color: #527B50; 
+            font-size: 16px; 
+            font-weight: 600;
+            transition: color 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .back-link i {
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .back-link:hover {
+            color: #385637; /* Warna hover yang sedikit lebih gelap */
+        }
+        /* Akhir Gaya Tombol Kembali */
+
+        .article-title {
+            font-size: 50px;
+            font-weight: 700;
+            color: #527B50;
+            line-height: 1.1;
+            margin-bottom: 10px;
+        }
+
+        .article-subtitle {
+            font-size: 18px;
+            color: #666;
+            font-weight: 400;
+        }
+
+        .article-image-wrapper {
+            display: flex; 
+            gap: 20px; 
+            margin-bottom: 40px; 
+        }
+        
+        .article-image-main-left, 
+        .article-image-main-right {
+            flex: 1; 
+            height: 250px;
+            background-size: cover;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-top: 0; 
+        }
+
+        .article-image-main-left {
+            background-position: left;
+            background-image: url("IMG/bangkai1.jpeg");
+        }
+
+        .article-image-main-right {
+            background-position: right;
+            background-image: url("IMG/bangkai2.jpeg");
+        }
+
+        .article-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .content-block {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #111;
+        }
+
+        .content-block h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #527B50;
+            margin-bottom: 20px;
+            padding-top: 10px;
+            border-bottom: 2px solid #888;
+            padding-bottom: 5px;
+        }
+
+        .content-block p {
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+
+        /* [13.0] Footer Styles (Diperbarui untuk 4 Kolom, Tanpa Logo/Login) */
+		#footer-section {
+			padding: 60px 80px; 
+			color: #fff; 
+			/* Pastikan warna latar belakang adalah .dark-green-bg */
+		}
+
+		.footer-container {
+			display: flex; 
+			justify-content: space-between; 
+			gap: 70px; /* Jarak antar kolom lebih besar */
+			max-width: 1200px; 
+			margin: 0 auto; 
+			text-align: left; 
+		}
+
+		.footer-col {
+			/* Properti dasar: semua kolom fleksibel */
+			flex: 1; 
+			max-width: none; /* Reset max-width general */
+		}
+
+		/* Tiga Kolom Konten Utama (akan membagi ruang sisa secara merata) */
+		.footer-about-col, 
+		.footer-contact-col, 
+		.footer-social-col {
+			/* Beri fleksibilitas untuk membagi ruang yang tersisa setelah Komentar */
+			flex-grow: 1;
+			flex-shrink: 1;
+			flex-basis: auto; 
+			max-width: 260px; 
+		}
+
+		/* Kolom 4: Form Komentar Styling - Dibuat lebih kecil */
+		.footer-comment-col {
+			flex-basis: 200px; /* Memberikan basis yang lebih kecil */
+			max-width: 200px; /* Memastikan lebar maksimum yang kecil */
+			flex-grow: 0; /* Agar tidak membesar melebihi max-width */
+			flex-shrink: 0;
+		}
+
+		/* --- Style Logo dan Login Dihapus --- */
+
+		/* Gaya Umum untuk Judul dan Teks */
+		.footer-title {
+			font-size: 15px;
+			font-weight: 700;
+			color: #fff;
+			margin-bottom: 25px;
+		}
+
+		.footer-text {
+			font-size: 14px;
+			font-weight: 200;
+			line-height: 1.8;
+			color: #fff; 
+			margin-bottom: 15px;
+			max-width: none;
+		}
+		.footer-contact-col .footer-text, 
+		.footer-social-col .footer-text {
+			color: #ffffff;
+			margin-bottom: 10px;
+		}
+
+		/* Kolom Sosial Media */
+		.social-item {
+			display: flex;
+			align-items: center;
+			margin-bottom: 18px;
+		}
+
+		.social-icon {
+			width: 20px;
+			height: 20px;
+			margin-right: 15px;
+			color: #fff; 
+			font-size: 20px;
+		}
+
+		/* Form Komentar Styling */
+		.comment-form input[type="text"],
+		.comment-form input[type="email"],
+		.comment-form textarea {
+			width: 100%;
+			padding: 12px 15px;
+			margin-bottom: 15px;
+			border: none;
+			border-radius: 8px; 
+			background-color: #DCE5D8; 
+			color: #333;
+			font-size: 14px;
+			box-sizing: border-box;
+		}
+		.comment-form input[type="text"]:focus,
+		.comment-form input[type="email"]:focus,
+		.comment-form textarea:focus {
+			outline: 2px solid #DCE5D8; /* Efek fokus */
+		}
+
+		.comment-form .submit-button {
+			width: 100%;
+			background-color: #f7f7f7; 
+			color: #527B50; 
+			border: none;
+			padding: 12px 15px;
+			border-radius: 8px;
+			font-weight: 600;
+			font-size: 14px;
+			cursor: pointer;
+			transition: background-color 0.3s;
+		}
+
+		/* [12.0] Responsiveness Sederhana untuk Mobile/Tablet */
+		@media (max-width: 768px) {
+			#footer-section {
+				padding: 40px 20px;
+			}
+			.footer-container {
+				flex-direction: column; 
+				gap: 30px;
+			}
+			.footer-col {
+				max-width: 100%; 
+			}
+			/* Urutan mobile */
+			.footer-comment-col { order: 1; }
+			.footer-about-col { order: 2; }
+			.footer-contact-col { order: 3; }
+			.footer-social-col { order: 4; }
+		}
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 1024px) {
+            .navbar {
+                padding: 5px 40px;
+            }
+            .article-page {
+                padding: 60px 40px;
+            }
+            .article-title {
+                font-size: 40px;
+            }
+            .article-content {
+                gap: 30px;
+            }
+            .content-block h3 {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* KUNCI RESPONSIVE: Memposisikan Tombol Kembali di kiri atas */
+            .article-header {
+                text-align: left; /* Membuat konten header bergeser ke kiri di mobile */
+            }
+            
+            .back-link {
+                position: static; /* Hapus absolute positioning di mobile */
+                margin-bottom: 15px;
+                font-size: 14px;
+                display: inline-flex;
+            }
+            
+            /* Agar judul utama juga sejajar kiri di mobile */
+            .article-title {
+                text-align: left; 
+            }
+            /* End Kunci Responsive */
+            
+            .article-image-wrapper {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            body {
+                font-size: 14px;
+            }
+            .navbar {
+                padding: 10px 20px;
+                flex-direction: column;
+                gap: 10px;
+            }
+            .logo-container {
+                font-size: 30px;
+            }
+            .logo-hand {
+                width: 50px;
+                height: 50px;
+            }
+            .navbar nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+            .navbar nav a {
+                margin-left: 0;
+                font-size: 12px;
+            }
+            .article-page {
+                padding: 40px 20px;
+            }
+            .article-title {
+                font-size: 32px;
+            }
+            .article-subtitle {
+                font-size: 16px;
+            }
+            .article-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .content-block h3 {
+                font-size: 20px;
+            }
+            .content-block p {
+                font-size: 15px;
+            }
+            /* Footer Responsive */
+            #footer-section {
+                padding: 40px 20px;
+            }
+            .footer-container {
+                flex-direction: column; 
+                gap: 30px;
+            }
+            .footer-col {
+                max-width: 100%; 
+            }
+            .footer-comment-col { order: 4; } 
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                padding: 10px 15px;
+            }
+            .logo-container {
+                font-size: 24px;
+            }
+            .logo-hand {
+                width: 40px;
+                height: 40px;
+            }
+            .article-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo-container">
+            <div class="logo-hand"></div>
+            <div class="logo-text"></div>
+        </div>
+        <nav>
+            <a href="pjblluser.html">Beranda</a>
+            <a href="jenisuser.html#jenis">Jenis</a>
+            <a href="pjblluser.html#hubungi-kami">Hubungi kami</a>
+            <a href="login.html#login" class="user-avatar-link" title="Daftar/Masuk">
+                <img src="IMG/muka.jpeg" alt="Avatar Pengguna" class="user-avatar-img">
+            </a>
+        </nav>
+    </header>
+
+    <section id="rafflesia" class="article-page white-bg">
+        <div class="article-header">
+            <a href="jenisuser.html" class="back-link">
+                <i class="fas fa-chevron-left"></i> Kembali ke Jenis
+            </a>
+            
+            <h1 class="article-title">Bunga Bangkai Raksasa</h1>
+            <p class="article-subtitle">Bunga Parasit Raksasa, Endemik Sumatra</p>
+        </div>
+
+        <div class="article-image-wrapper">
+            <div class="article-image-main-left"></div>
+            <div class="article-image-main-right"></div>
+        </div>
+
+        <div class="article-content">
+            <div class="content-block">
+                <h3>Karakteristik Umum</h3>
+                <p> Bunga bangkai raksasa (Amorphophallus titanum Becc.) adalah tumbuhan endemik famili talas-talasan (Araceae) dari hutan tropis Sumatra, Indonesia. Tanaman ini dikenal luas sebagai tumbuhan dengan bunga majemuk terbesar di dunia, di mana tingginya dapat mencapai lebih dari tiga meter.</p>
+                <p>Dalam siklus hidupnya, ia bergantian melalui dua fase: fase vegetatif, yang ditandai dengan munculnya daun tunggal besar dan batang semu yang tingginya dapat mencapai 6 meter dan berlangsung selama 6 hingga 12 bulan; dan fase generatif atau berbunga, yang muncul setelah periode dorman, menghasilkan bunga berbentuk seperti lingga (spadix) yang dikelilingi oleh seludang bunga.</p>
+                <p>Ciri khas utama dari bunga yang mekar ini adalah baunya yang menyerupai bangkai membusuk, yang berfungsi untuk memancing kumbang dan lalat sebagai agen penyerbuk. Bunga ini hanya mekar selama kurang lebih satu minggu, dengan kelopak berwarna merah hati, jingga, dan kehijauan, serta tongkol berwarna keunguan atau kuning.</p>
+            </div>
+
+            <div class="content-block">
+                <h3>Habitat dan Konservasi</h3>
+                <p>Habitat alami Bunga bangkai raksasa adalah di hutan hujan Sumatra, khususnya di daerah Kerinci dan Lampung, dan dapat ditemukan tumbuh di bawah kanopi (undergrowth) pada ketinggian 120 hingga 365 meter di atas permukaan laut, seringkali di tanah berkapur, hutan sekunder, ladang, atau di pinggir sungai.</p>              
+                <p>Mengenai konservasi, tumbuhan ini diklasifikasikan sebagai Terancam (Endangered) oleh IUCN (International Union for Conservation of Nature) Red List. Ancaman utama terhadap kelangsungan hidupnya adalah penyusutan populasi liar akibat masifnya alih fungsi lahan habitat alaminya menjadi area pertanian, perkebunan, dan permukiman. Selain itu, pemotongan bunga dan daun oleh masyarakat yang merasa terganggu oleh baunya juga menjadi faktor ancaman.</p>
+                <p>Upaya konservasi dilakukan secara in situ (di habitat alaminya) dan ex situ (di luar habitat, seperti di Kebun Raya Bogor, Cibodas, dan Purwodadi) dan status perlindungannya diatur dalam Peraturan Pemerintah Nomor 7 Tahun 1999.</p>
+                
+            </div>
+        </div>
+    </section>
+    
+    <hr class="separator-line">
+
+    <section id="footer-section" class="dark-green-bg">
+        <div class="footer-container">
+            
+            <div class="footer-col footer-about-col">
+                <h3 class="footer-title">TENTANG KAMI</h3>
+                <p class="footer-text">Kami adalah tim yang peduli pada kekayaan flora Indonesia. Melalui web ini, kami berupaya menjadi sumber informasi tepercaya tentang tanaman langka untuk meningkatkan kesadaran dan menginspirasi tindakan konservasi.</p>
+            </div>
+
+            <div class="footer-col footer-contact-col" id="hubungi-kami">
+                <h3 class="footer-title">HUBUNGI KAMI</h3>
+                <p class="footer-text contact-detail">langkahhijau@gmail.com</p>
+                <p class="footer-text contact-detail">Jl. Tanimbar No.22, Kasin, Kec. Klojen, <br>Kota Malang, Jawa Timur 65117</p>
+                <p class="footer-text contact-detail">+62 813-3565-5566</p>
+                <p class="footer-text contact-detail">+62 877-8861-9414</p>
+            </div>
+
+            <div class="footer-col footer-social-col">
+                <h3 class="footer-title">IKUTI KAMI</h3>
+                
+                <div class="social-item">
+                    <i class="social-icon fa-brands fa-x-twitter"></i> 
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+                <div class="social-item">
+                     <i class="social-icon fa-brands fa-instagram"></i>
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+                <div class="social-item">
+                    <i class="social-icon fa-brands fa-facebook-f"></i>
+                    <span class="footer-text">@langkahhijau</span>
+                </div>
+            </div>
+            
+            <div class="footer-col footer-comment-col">
+                <h3 class="footer-title">TAMBAH KOMENTAR</h3>
+                <form class="comment-form">
+                    <input type="text" placeholder="Nama">
+                    <input type="email" placeholder="Email">
+                    <input type="text" placeholder="Komentar" style="height: 50px;">
+                    <button type="submit" class="submit-button">Kirim</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

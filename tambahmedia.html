@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Langkah Hijau - Tambah Media</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variabel CSS */
+        :root {
+            --color-primary: #15CF74; /* Hijau Utama */
+            --color-secondary: #6c757d; 
+            --color-text-dark: #212529;
+            --color-background-main: #f8f9fa; 
+            --color-sidebar: #ffffff;
+            --color-active-bg: #EFF5D2; /* Kuning Muda */
+            --color-border: #dee2e6;
+            --color-card-border: #ced4da;
+            --color-status-inactive: #adb5bd; 
+            --color-input-bg: #f8f8f8; 
+            --main-padding: 25px; 
+        }
+
+        /* Reset dan Gaya Dasar */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            height: 100%; 
+        }
+        
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+            overflow: visible; 
+        }
+
+        /* --- Sidebar Styling --- */
+        .sidebar {
+            width: 250px;
+            background-color: var(--color-sidebar);
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0 40px; 
+            box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+            border-right: 1px solid var(--color-border);
+            height: 100vh;
+            position: sticky; 
+            top: 0;
+        }
+
+        .logo-section {
+            padding: 0 20px 30px;
+            text-align: left; 
+        }
+
+        .logo-placeholder {
+            height: auto;
+            display: flex;
+            align-items: center; 
+            justify-content: center; 
+        }
+
+        .logo-image-wrapper {
+            width: 80px; 
+            height: 80px; 
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 0;
+        }
+        .logo-image {
+            width: 100%;
+            height: auto;
+        }
+        
+        .nav-menu {
+            flex-grow: 1; 
+            padding: 10px 0;
+        }
+
+        /* Gaya Item Navigasi dan Footer */
+        .nav-item,
+        .footer-item {
+            display: flex;
+            align-items: center;
+            padding: 3px 0; 
+            color: #495057;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+            justify-content: flex-start; 
+        }
+
+        /* Wrapper Konten (Mengontrol Background Aktif) */
+        .nav-content,
+        .footer-content {
+            display: flex; 
+            width: 195px;
+            align-items: center;
+            padding: 6px 15px; 
+            border-radius: 5px;
+            font-size: 13px; 
+            margin-left: 20px; 
+            transition: background-color 0.2s, color 0.2s;
+        }
+
+        .nav-content i,
+        .footer-content i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Gaya Hover dan Active (Kuning Muda) */
+        .nav-item:hover .nav-content,
+        .nav-item.active .nav-content,
+        .footer-item:hover .footer-content,
+        .footer-item.active .footer-content { 
+            background-color: var(--color-active-bg); 
+            color: var(--color-text-dark);
+            font-weight: 600;
+        }
+
+        /* User Profile dan Logout */
+        .user-footer-section {
+            padding: 10px 0; 
+            margin-top: 100px; 
+        }
+        
+        .profile-avatar {
+            width: 30px; 
+            height: 30px; 
+            border-radius: 50%;
+            margin-right: 10px;
+            object-fit: cover;
+            border: 1px solid var(--color-border);
+            flex-shrink: 0;
+        }
+        
+        /* --- Konten Utama Styling --- */
+        .main-content {
+            flex-grow: 1;
+            padding: 25px;
+            background-color: var(--color-background-main);
+        }
+
+        .main-content h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--color-text-dark);
+            margin-bottom: 30px;
+        }
+
+        /* --- Formulir Tambah Media Styling --- */
+        .form-card {
+            background-color: var(--color-sidebar);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--color-card-border);
+            display: flex;
+            gap: 30px;
+        }
+
+        .media-inputs {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .text-inputs {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Tinggi Upload Placeholder (Dibiarkan 220px dari permintaan sebelumnya) */
+        .upload-placeholder {
+            height: 220px; 
+            border: 1px solid var(--color-card-border);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-secondary);
+            cursor: pointer;
+            text-align: center;
+            transition: background-color 0.2s;
+        }
+
+        .upload-placeholder i {
+            font-size: 40px;
+            margin-bottom: 5px;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--color-text-dark);
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: none;
+            border-radius: 4px;
+            background-color: var(--color-input-bg);
+            font-size: 14px;
+            resize: none; 
+            box-sizing: border-box; 
+        }
+
+        /* Tinggi Textarea (Dibiarkan 185px dari permintaan sebelumnya) */
+        .input-group textarea {
+            height: 70px; 
+        }
+        
+        /* Tombol Kirim */
+        .submit-button {
+            width: 100%;
+            padding: 10px;
+            background-color: #ced4da; 
+            color: #fff;
+            font-weight: 600;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background-color 0.2s;
+        }
+        
+        .text-inputs > :last-child {
+            margin-top: auto; 
+        }
+
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo-placeholder">
+                    <div class="logo-image-wrapper">
+                        <img src="IMG/logoo.png" alt="Logo Langkah Hijau" class="logo-image">
+                    </div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="dashboardadmin.html#editmedia" class="nav-item">
+                    <div class="nav-content">
+                        <i class="fas fa-user-friends"></i>
+                        <span>Data Pengguna</span>
+                    </div>
+                </a>
+                
+                <a href="tambahmedia.html#editmedia" class="nav-item active">
+                    <div class="nav-content">
+                        <i class="fas fa-plus-square"></i>
+                        <span>Tambah Artikel</span>
+                    </div>
+                </a>
+                
+                <a href="editmedia.html#editmedia" class="nav-item">
+                    <div class="nav-content">
+                        <i class="fas fa-list"></i>
+                        <span>Daftar Artikel</span>
+                    </div>
+                </a>
+                <a href="lihatpesanadmin.html" class="nav-item">
+                    <div class="nav-content">
+                        <i class="fas fa-envelope"></i>
+                        <span>Melihat Pesan</span>
+                    </div>
+                </a>
+            </nav>
+
+            <div class="user-footer-section">
+                <a href="profiladmin.html" class="footer-item profile-item">
+                    <div class="footer-content">
+                        <img src="IMG/muka.jpeg" alt="Foto Profil Gilang Ramadhan" class="profile-avatar">
+                        <span>Gilang Ramadhan</span>
+                    </div>
+                </a>
+
+                <a href="pjbll.html" class="footer-item logout-link">
+                    <div class="footer-content">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span>Keluar</span>
+                    </div>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <h1>Tambah Artikel</h1>
+
+            <div class="form-card">
+                <div class="media-inputs">
+                    <div class="upload-placeholder">
+                        <i class="fas fa-camera"></i>
+                        <span>Tambah Media</span>
+                    </div>
+                    
+                    <div class="upload-placeholder">
+                        <i class="fas fa-camera"></i>
+                        <span>Tambah Media</span>
+                    </div>
+                </div>
+
+                <div class="text-inputs">
+                    <div class="input-group">
+                        <label for="judul">Tambah Judul</label>
+                        <input type="text" id="judul" name="judul">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="subjudul">Subjudul</label>
+                        <input type="text" id="subjudul" name="subjudul">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="teks">Tambah Teks</label>
+                        <textarea id="teks" name="teks"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="habitat">Habitat Konservasi</label>
+                        <textarea id="habitat" name="habitat"></textarea>
+                    </div>
+
+                    <button class="submit-button">Kirim</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (this.querySelector('span').textContent === 'Melihat Pesan') {
+                    e.preventDefault();
+                    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                    this.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
